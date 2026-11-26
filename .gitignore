@@ -1,0 +1,35 @@
+# Local credentials and runtime state
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.wheel-venv/
+venv/
+.test-data/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime state (never commit a learner's workspace)
+demo-review-home/
+review.sqlite3
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

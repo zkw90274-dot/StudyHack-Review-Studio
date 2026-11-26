@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deeptutor-review"
+version = "1.7.3"
+description = "Review Studio MCP server: spaced-repetition review packs, today's queue, hint ladder, self-assessment, offline export."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["mcp", "spaced-repetition", "review", "deeptutor", "education", "agent"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Education",
+    "Framework :: MCP",
+]
+dependencies = [
+    "fastapi",
+    "jsonschema>=4.20",
+    "mcp>=1.30",
+    "pydantic>=2",
+    "pyyaml>=6",
+    "tzdata>=2024.1",
+    "uvicorn",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8",
+    "pytest-asyncio",
+    "httpx",
+]
+
+[project.scripts]
+deeptutor-review-mcp = "deeptutor.review.mcp_server:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"deeptutor.review" = ["templates/*", "skill/*", "py.typed"]
+"deeptutor.modules.manifests" = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

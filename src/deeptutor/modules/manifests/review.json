@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "review",
+  "distribution": "deeptutor-review",
+  "mcp": {
+    "structured_output_tools": ["review_quality", "review_metrics", "review_artifact_status"],
+    "resources": {
+      "review://book-figures": "application/json"
+    },
+    "resource_templates": {
+      "review://spec/{spec_id}/export": "text/html"
+    }
+  },
+  "requires": [
+    "mastery"
+  ],
+  "optional": [],
+  "paths": [
+    "deeptutor/review"
+  ],
+  "capabilities": {},
+  "loops": {},
+  "tools": {
+    "review_specs": {
+      "class_path": "deeptutor.review.agent_tools:ReviewSpecsTool",
+      "order": 60
+    },
+    "review_due": {
+      "class_path": "deeptutor.review.agent_tools:ReviewDueTool",
+      "order": 103
+    },
+    "review_today": {
+      "class_path": "deeptutor.review.agent_tools:ReviewTodayTool",
+      "order": 61
+    },
+    "review_attempt": {
+      "class_path": "deeptutor.review.agent_tools:ReviewAttemptTool",
+      "order": 62
+    },
+    "review_weakness": {
+      "class_path": "deeptutor.review.agent_tools:ReviewWeaknessTool",
+      "order": 63
+    },
+    "review_export_link": {
+      "class_path": "deeptutor.review.agent_tools:ReviewExportLinkTool",
+      "order": 64
+    },
+    "review_generate": {
+      "class_path": "deeptutor.review.agent_tools:ReviewGenerateTool",
+      "order": 65
+    },
+    "review_hint": {
+      "class_path": "deeptutor.review.agent_tools:ReviewHintTool",
+      "order": 66
+    },
+    "review_plan": {
+      "class_path": "deeptutor.review.agent_tools:ReviewPlanTool",
+      "order": 67
+    },
+    "review_book_figures": {
+      "class_path": "deeptutor.review.agent_tools:ReviewBookFiguresTool",
+      "order": 68
+    },
+    "review_reveal": {
+      "class_path": "deeptutor.review.agent_tools:ReviewRevealTool",
+      "order": 104
+    },
+    "review_quality": {
+      "class_path": "deeptutor.review.agent_tools:ReviewQualityTool",
+      "order": 105
+    },
+    "review_quality_decision": {
+      "class_path": "deeptutor.review.agent_tools:ReviewQualityDecisionTool",
+      "order": 112
+    },
+    "review_correct": {
+      "class_path": "deeptutor.review.agent_tools:ReviewCorrectTool",
+      "order": 106
+    },
+    "review_metrics": {
+      "class_path": "deeptutor.review.agent_tools:ReviewMetricsTool",
+      "order": 107
+    },
+    "review_session": {
+      "class_path": "deeptutor.review.agent_tools:ReviewSessionTool",
+      "order": 108
+    },
+    "review_link": {
+      "class_path": "deeptutor.review.agent_tools:ReviewLinkTool",
+      "order": 109
+    },
+    "review_session_plan": {
+      "class_path": "deeptutor.review.agent_tools:ReviewSessionPlanTool",
+      "order": 110
+    },
+    "review_artifact_status": {
+      "class_path": "deeptutor.review.agent_tools:ReviewArtifactStatusTool",
+      "order": 111
+    }
+  },
+  "routes": [
+    {
+      "reference": "deeptutor.review.api:router",
+      "options": {
+        "prefix": "/api/review",
+        "tags": [
+          "review"
+        ]
+      },
+      "auth": "authenticated",
+      "order": 655
+    }
+  ],
+  "commands": [],
+  "navigation": [
+    "/review",
+    "/api/review/ui"
+  ],
+  "services": [],
+  "requirements": [],
+  "executables": [],
+  "http_paths": [
+    "/api/review"
+  ]
+}
