@@ -453,6 +453,8 @@ uvicorn deeptutor.api.main:app --host 127.0.0.1 --port 3782
 
 | 想看什么 | 去哪里 |
 |---|---|
+| 项目地图（渐进式披露，从 30 秒到深读） | [docs/PROJECT-MAP.md](docs/PROJECT-MAP.md) |
+| 缺口分析与补齐顺序 | [docs/GAP-ANALYSIS.md](docs/GAP-ANALYSIS.md) |
 | Agent 调用协议与复习流程 | [docs/skill/SKILL.md](docs/skill/SKILL.md) |
 | 活书配图 Skill 与导入方法 | [skills/interactive-study-book-svg/SKILL.md](skills/interactive-study-book-svg/SKILL.md) |
 | 核心状态与可选投影 | [docs/maintainer/core-state.md](docs/maintainer/core-state.md) |
