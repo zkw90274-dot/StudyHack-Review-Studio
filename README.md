@@ -3,13 +3,27 @@
 > 把课程材料变成**可自评、可调度、可导出**的间隔复习包。
 > 独立 MCP 服务器：Agent 负责出题和记录，评分始终由学习者自己给出。
 >
-> Python 发行包名为 `deeptutor-review`，命令为 `deeptutor-review-mcp`。
+> Python 发行包名为 `deeptutor-review`（独立发行，历史命名）；命令为
+> `deeptutor-review-mcp`，并提供等价别名 `studyhack-review-mcp`。
 
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-6f42c1)](https://modelcontextprotocol.io/)
 
 **20 个工具 · stdio / Streamable HTTP · 无 DeepTutor 核心依赖 · 单租户 · 答案默认隐藏**
+
+---
+
+## StudyHack Review Studio · 2026 Qoder 高校创造力大赛
+
+> 赛道：StudyHack 学习科研 · 决赛：2026-12-15
+
+**一句话**：Agent 出题，你自评，引擎管调度；同一份题包既能被 MCP 调用，也能打印/离线打开。
+
+- **公网演示**：[待填：Qoder Sites 公网 URL]（部署后填入）
+- **五步演示（≤3 分钟）**：打开看今日 6 题 → 开始（答案隐藏）→ 揭示并自评 → 看完成页与弱项 → 打印单文件题包
+- **论坛帖**：[docs/competition/forum-post.md](docs/competition/forum-post.md)
+- **验收清单**：[docs/competition/acceptance.md](docs/competition/acceptance.md)
 
 ---
 
@@ -104,6 +118,7 @@ python -m pip install .
 | 版本项 | 值 |
 |---|---|
 | Python 包 | `deeptutor-review==1.7.3` |
+| 命令 | `deeptutor-review-mcp`（等价别名 `studyhack-review-mcp`） |
 | MCP 工具 | 20 个 |
 | 数据库 schema | v9 |
 | MCP SDK | 兼容 1.30 与 2.3 |
@@ -131,6 +146,8 @@ review skill      : <安装目录>/deeptutor/review/skill/SKILL.md (exists=True)
 capabilities      : read_only=False attempts=True plan=True generate=True export_write=True
 ready: standalone review runtime is enabled
 ```
+
+别名 `studyhack-review-mcp --check` 输出相同；两个命令指向同一入口。
 
 ### 3. 不接模型，先跑一个演示
 
@@ -163,6 +180,7 @@ python examples/demo/smoke.py    # 通过 stdio 启动已安装模块，验证�
 ```
 
 Windows 路径记得写成双反斜杠，例如 `D:\\review-home`。
+服务器名 `deeptutor-review` 只是示例键名；命令也可换成等价的 `studyhack-review-mcp`。
 
 **Streamable HTTP**（共享机器或反向代理）：
 
@@ -227,6 +245,34 @@ export STUDYHACK_LLM_API_KEY
 
 密钥只通过环境变量读取，不写入题包或日志。未配置这三项时，复习、调度和导出
 仍可使用，只有生成会返回明确的配置错误。不要将真实密钥提交到仓库。
+
+## 比赛演示站（静态快照）
+
+`scripts/build_demo_site.py` 用真实引擎构建比赛演示站：把自编样课「抽样与重建」
+（3 个题包 / 18 道题）写入隔离的 `demo-home/`，向 `ReviewService` 取今日队列
+（每包 2 题，共 6 题）、导出真实题包页，并用同一调度器预计算三档自评的下次日期，
+最后生成 `site/`。
+
+```bash
+python scripts/build_demo_site.py
+# 可复现构建：固定时间戳
+python scripts/build_demo_site.py --now 2026-11-27T21:00:00+08:00
+```
+
+产物（契约见 [docs/competition/demo-contract.md](docs/competition/demo-contract.md)）：
+
+| 路径 | 内容 |
+|---|---|
+| `site/index.html` | 单页演示，hash 路由；一次一题，答案默认隐藏 |
+| `site/data/demo.json` | 同一份数据，便于验收比对 |
+| `site/packs/<spec_id>.html` | 真实引擎导出的单文件题包页，可直接打印 |
+| `site/assets/tex-svg.js` | 本地 MathJax；不加载 CDN |
+| `site/manifest.json` | 引擎版本、工具数、测试与 `--check` 快照 |
+
+这是**静态快照**：不启动 Python 后端、不读真实复习库、不需要模型或 API key；
+演示评分只写浏览器 `localStorage`，刷新可恢复，但不会回传调度。真实课程材料与
+48 包题库不随站点发布。手机与公网验收步骤见
+[docs/competition/acceptance.md](docs/competition/acceptance.md)。
 
 ## 典型用法
 

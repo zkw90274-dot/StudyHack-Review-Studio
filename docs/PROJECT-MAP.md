@@ -15,7 +15,7 @@
 | 这是什么 | 一个可独立安装的**课程复习 MCP 服务器**：Agent 出题/记录，学习者自评，服务端管间隔重复调度与离线导出 |
 | 发行身份 | Python 包 `deeptutor-review==1.7.3`（wheel build tag 8），命令 `deeptutor-review-mcp`，20 个 MCP 工具，SQLite schema v9 |
 | 依赖边界 | 运行时不依赖 DeepTutor 核心；保留 `deeptutor` 顶层包名只为兼容既有题包 |
-| 当前状态 | 单 commit `9e76436`，main 与 origin/main 同步；源树测试 1569 通过 / 8 跳过；console `--check`、stdio smoke、`accept_all.py` 5/5 全通 |
+| 当前状态 | 基线 commit `9e76436`；比赛分支 `feat/competition-demo-site`；源树测试 1573 通过 / 8 跳过（含 4 个比赛样课测试）；console `--check`、stdio smoke、`accept_all.py` 5/5 全通 |
 | 一条命令验证 | `.venv/Scripts/python.exe examples/demo/smoke.py`（离线、不接模型、不碰真实数据） |
 | 下一步该干什么 | 见 L4 的「未完成 / 风险清单」与「建议的下一步」 |
 
@@ -159,7 +159,7 @@
 
 | 项目 | 结果 |
 |---|---|
-| `pytest --ignore=tests/test_installed_source.py` | **1569 passed, 8 skipped**，约 1 分 20 秒 |
+| `pytest --ignore=tests/test_installed_source.py` | **1573 passed, 8 skipped**（含 4 个比赛样课测试），约 1 分 5 秒 |
 | `deeptutor-review-mcp --check` | 20 tools、module gate ok、skill 存在、ready |
 | `examples/demo/smoke.py` | stdio 链路 OK：3 题队列、hint→hard→reveal、两资源可读 |
 | `scripts/accept_all.py` | **5/5 PASS**（phase05 / async generation / agent bridge / golden check / golden export） |

@@ -22,11 +22,16 @@ venv/
 
 # Runtime state (never commit a learner's workspace)
 demo-review-home/
+demo-home/
 review.sqlite3
 *.sqlite3
 *.sqlite3-wal
 *.sqlite3-shm
 *.log
+
+# Generated competition demo artifact (rebuild with scripts/build_demo_site.py)
+site/
+docs/competition/evidence/
 
 # OS / editor
 .DS_Store

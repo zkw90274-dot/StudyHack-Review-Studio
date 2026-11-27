@@ -38,6 +38,7 @@ test = [
 
 [project.scripts]
 deeptutor-review-mcp = "deeptutor.review.mcp_server:main"
+studyhack-review-mcp = "deeptutor.review.mcp_server:main"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
