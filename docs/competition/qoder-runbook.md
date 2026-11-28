@@ -32,7 +32,7 @@ Sites MCP 工具（`qoder_sites`：`get_context` → `prepare_site` → `publish
 | Node / npm | `v24.12.0` / `11.6.2`（满足 Node ≥ 20.18.1） |
 | Qoder CN | 桌面版已安装（`%LOCALAPPDATA%\Programs\Qoder CN`） |
 | `qoder` CLI | **不在 PATH** |
-| 远端仓库 | `zkw90274-dot/StudyHack-Review-Studio`（私有，`main`） |
+| 远端仓库 | `zkw90274-dot/StudyHack-Review-Studio`（公开，`main`） |
 
 ## 1. 先确认 Qoder CN 有没有 Sites 入口（10 分钟）
 

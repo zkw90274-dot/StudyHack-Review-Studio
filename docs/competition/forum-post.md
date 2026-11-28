@@ -145,7 +145,7 @@ Qoder 侧的工作流（提交前按实际会话补齐证据）：
 | 项 | 值 | 状态 |
 |---|---|---|
 | 公网演示 | https://studyhack-review-studio-5dgujzq4080.qoder.zone | 已发布（公开访问） |
-| 代码仓库 | https://github.com/zkw90274-dot/StudyHack-Review-Studio | 公开性待确认 |
+| 代码仓库 | https://github.com/zkw90274-dot/StudyHack-Review-Studio | 已公开（匿名可访问） |
 | 天池论坛帖 | [待填：天池论坛帖链接] | 发布后填 |
 | 引擎 | `deeptutor-review==1.7.3`（wheel build tag 8） | 已验 |
 | MCP 工具 | 20 | 已验 |

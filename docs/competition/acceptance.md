@@ -20,11 +20,11 @@
 
 | # | 项 | 判定标准 | 证据 | 状态 |
 |---|---|---|---|---|
-| D1 | 公网可访问 | Qoder Sites URL 在未登录窗口返回 200；手机蜂窝网络可打开；无登录/邀请码 | URL + 截图 01 | [ ] |
+| D1 | 公网可访问 | Qoder Sites URL 在未登录窗口返回 200；手机蜂窝网络可打开；无登录/邀请码 | URL + 截图 01 | [~] 未登录 200 已验，蜂窝待测 |
 | D2 | 五步 ≤3 分钟 | 从落地页到打印预览 ≤180 秒；五步无死路 | 秒表记录 + 截图 01–05 | [ ] |
-| D3 | 零外部依赖 | 无 CDN、外链字体、分析脚本；Network 面板全部同源；题包页单文件可离线打开 | Network 截图 + 离线打开记录 | [ ] |
-| D4 | 真实引擎产物 | `site/manifest.json` 的 engine 为 `deeptutor-review 1.7.3`、tools 20；题包页由 `ReviewService.export()` 生成；无手写假题包 | manifest + 构建日志 + 抽查 pack HTML | [ ] |
-| D5 | 工程证据 | `--check` 输出、1573 passed / 8 skipped、20 工具、SQLite v9 可在工程页/仓库复核 | 截图 06 + 仓库链接 | [ ] |
+| D3 | 零外部依赖 | 无 CDN、外链字体、分析脚本；Network 面板全部同源；题包页单文件可离线打开 | Network 截图 + 离线打开记录 | [~] 静态扫描通过，Network 截图待补 |
+| D4 | 真实引擎产物 | `site/manifest.json` 的 engine 为 `deeptutor-review 1.7.3`、tools 20；题包页由 `ReviewService.export()` 生成；无手写假题包 | manifest + 构建日志 + 抽查 pack HTML | [x] manifest 已核 |
+| D5 | 工程证据 | `--check` 输出、1573 passed / 8 skipped、20 工具、SQLite v9 可在工程页/仓库复核 | 截图 06 + 仓库链接 | [~] 数据已验，截图待补 |
 | D6 | 论坛帖 | 六节齐全：自我介绍 / 作品是什么 / 为什么做 / 五步使用 / 技术与 Qoder 开发过程 / 链接与证据 | 论坛帖链接 | [ ] |
 
 任一项失败 = 不提交，先修复。
@@ -129,7 +129,7 @@ document.documentElement.scrollWidth <= window.innerWidth
 - [ ] URL 在无痕窗口 + 手机蜂窝网络均返回 200；不是 `localhost` 或内网 IP。（无痕/未登录上下文已验证 200，手机蜂窝待本人补测）
 - [ ] 五步计时 ≤3 分钟；记录实际秒数：______ 秒。
 - [ ] 论坛帖已发布，六节齐全，链接可点，截图不裂。
-- [ ] GitHub 仓库可访问（公开，或给评委邀请）；README 顶部有比赛段。
+- [x] GitHub 仓库可访问（公开，或给评委邀请）；README 顶部有比赛段。（已转 public，匿名访问 200）
 - [ ] Qoder 证据位全部替换：会话截图/日期、部署记录、修复 diff。
 - [ ] `site/manifest.json` 与 `--check` 输出一致；测试数 1573/8。
 - [ ] 视频（可选）：如录制，按大赛要求时长/清晰度；上传后把链接放进论坛帖。
@@ -165,6 +165,6 @@ document.documentElement.scrollWidth <= window.innerWidth
 
 | 日期 | 验收人 | URL | 五步秒数 | 结果 | 备注 |
 |---|---|---|---|---|---|
-|  |  |  |  |  |  |
+| 2026-11-28 | 助手（自动化） | https://studyhack-review-studio-5dgujzq4080.qoder.zone | 未计时 | 发布 + 静态/路由通过 | 未登录隔离上下文 200；`#/today` 揭示→自评→`localStorage` 写入正常；三题包页 200 且公式渲染；390×844 无横向溢出；控制台无 JS 报错（题包页有 6 条缺 id/name 的无障碍提示）。真机蜂窝与五步计时未做。 |
 
 签名/日期：____________________

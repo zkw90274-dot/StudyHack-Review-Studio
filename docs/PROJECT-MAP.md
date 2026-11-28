@@ -15,9 +15,9 @@
 | 这是什么 | 一个可独立安装的**课程复习 MCP 服务器**：Agent 出题/记录，学习者自评，服务端管间隔重复调度与离线导出 |
 | 发行身份 | Python 包 `deeptutor-review==1.7.3`（wheel build tag 8），命令 `deeptutor-review-mcp`，20 个 MCP 工具，SQLite schema v9 |
 | 依赖边界 | 运行时不依赖 DeepTutor 核心；保留 `deeptutor` 顶层包名只为兼容既有题包 |
-| 当前状态 | 基线 commit `9e76436`；比赛分支 `feat/competition-demo-site`；源树测试 1573 通过 / 8 跳过（含 4 个比赛样课测试）；console `--check`、stdio smoke、`accept_all.py` 5/5 全通 |
+| 当前状态 | `main` @ `a73f450`，仓库已公开；比赛演示站已上线并公开访问：https://studyhack-review-studio-5dgujzq4080.qoder.zone；源树测试 1573 通过 / 8 跳过（含 4 个比赛样课测试）；console `--check`、stdio smoke、`accept_all.py` 5/5 全通 |
 | 一条命令验证 | `.venv/Scripts/python.exe examples/demo/smoke.py`（离线、不接模型、不碰真实数据） |
-| 下一步该干什么 | 见 L4 的「未完成 / 风险清单」与「建议的下一步」 |
+| 下一步该干什么 | 比赛侧只差真机蜂窝复验与证据截图；工程侧见 L4 的「未完成 / 风险清单」与「建议的下一步」 |
 
 ---
 
@@ -56,7 +56,7 @@
 定义集中在一处：[agent_tools.py:341](../src/deeptutor/review/agent_tools.py#L341) 起，20 个 `BaseTool` 子类；
 注册表在 [mcp_server.py:97](../src/deeptutor/review/mcp_server.py#L97)（`TOOL_CLASSES`）——MCP schema 与工具定义同源，不存在第二份手写 schema。
 
-### 目录职责（只记这 8 行）
+### 目录职责（只记这 9 行）
 
 | 路径 | 职责 |
 |---|---|
@@ -66,8 +66,9 @@
 | `src/deeptutor/agents/question/` | 本地知识库章节读取与生成协调 |
 | `src/deeptutor/api/` | 可选最小 FastAPI 应用（无认证，仅回环） |
 | `tests/` | 80 个测试文件；`conftest.py` 强制前置 `src` |
-| `scripts/` | 安装守卫、验收、审计、配图索引等维护入口 |
-| `docs/` | 本文件所在层：协议、部署、测试约束、本文 |
+| `scripts/` | 安装守卫、验收、审计、配图索引等维护入口；`build_demo_site.py` / `verify_demo_site.py` 是比赛演示站入口 |
+| `site/` | 比赛演示站的构建产物（gitignore，不入库；由 `scripts/build_demo_site.py` 生成） |
+| `docs/` | 本文件所在层：协议、部署、测试约束、比赛材料（`competition/`）、本文 |
 
 ---
 
@@ -153,41 +154,63 @@
 
 ---
 
-## L4 · 当前进度与风险（截至 2026-11-27 实测）
+## L4 · 当前进度与风险（截至 2026-11-28 实测）
 
 ### 实测结果（本次会话实跑，非引用旧结论）
 
 | 项目 | 结果 |
 |---|---|
-| `pytest --ignore=tests/test_installed_source.py` | **1573 passed, 8 skipped**（含 4 个比赛样课测试），约 1 分 5 秒 |
+| `pytest --ignore=tests/test_installed_source.py` | **1573 passed, 8 skipped**（含 4 个比赛样课测试），97.6 秒 |
 | `deeptutor-review-mcp --check` | 20 tools、module gate ok、skill 存在、ready |
 | `examples/demo/smoke.py` | stdio 链路 OK：3 题队列、hint→hard→reveal、两资源可读 |
 | `scripts/accept_all.py` | **5/5 PASS**（phase05 / async generation / agent bridge / golden check / golden export） |
+| `scripts/verify_demo_site.py` | `static: OK (3 packs, 6 today items)` |
 | 工具链探测 | `xelatex` `pdftocairo` `pdftotext` `pdftohtml` 本机都在，TikZ 与门禁可实跑 |
-| 仓库状态 | 工作树干净；`dist/`、`build/` 已被 gitignore；1 个 commit，无 tag |
+| 仓库状态 | `main` @ `a73f450`，公开可见；6 个 commit，无 tag；本次文档更新尚未提交 |
 
 8 个 skip 全部是**可选集成或环境条件**，不是缺陷：
 Mastery 投影（2）、Calendar（1）、任务板（1）、Co-Writer（1）、发布 tag 守卫（1，开发仓专用）、
 真实题库提示（1，需 `DEEPTUTOR_REAL_SPEC_IDS`）、实验目录（1，仅开发 checkout）。
 
+### 比赛演示（2026-11-28 已交付）
+
+| 项 | 值 |
+|---|---|
+| 公网地址 | https://studyhack-review-studio-5dgujzq4080.qoder.zone |
+| 托管 | Qoder Sites；`projectRoot` = 仓库根，`webDirectory` = `site`，`spa` = false |
+| 访问策略 | `public`（发布时为 `private`，随后单独放开） |
+| 构建入口 | `scripts/build_demo_site.py` → `site/`（已 gitignore，不入库） |
+| 已验证 | 未登录隔离上下文 200；`#/`、`#/today`、`#/engineering`、`#/about` 可切换；三个题包页 200 且公式渲染；390×844 无横向溢出；控制台无 JS 报错 |
+| 未验证 | 真机蜂窝网络；五步计时秒表；证据截图仍为占位符 |
+
+演示站的定位是**静态切片**：队列与三档日期由真实 `ReviewService` 在构建期算好，
+评分只写 `localStorage`，不回传调度器。这条边界在
+[docs/competition/demo-contract.md](competition/demo-contract.md) 和论坛帖里都写明。
+
 ### 未完成 / 风险清单
 
 | 级别 | 事项 | 说明 |
 |---|---|---|
-| 中 | **未在本会话做全新 wheel 环境验收** | 现有 `.venv` 是**普通 wheel 安装**（`direct_url.json` 指向 `dist/*.whl`），三份关键文件与 `src` 哈希一致；但 `README.dev.md` 要求的 `.wheel-venv` 全量流程尚未跑，属“待复核”而非“已通过” |
+| 高（比赛） | 证据位仍是占位符 | 论坛帖里 7 张截图与 4 处 Qoder 证据位待替换；拿不到就删表述，不用推测补 |
+| 中（比赛） | 真机蜂窝未复验 | 当前结论来自无登录隔离浏览器上下文，是等价验证，不等同真机蜂窝 |
+| 中 | **未做全新 wheel 环境验收** | 现有 `.venv` 是**普通 wheel 安装**（`direct_url.json` 指向 `dist/*.whl`），三份关键文件与 `src` 哈希一致；但 `README.dev.md` 要求的 `.wheel-venv` 全量流程尚未跑，属“待复核”而非“已通过” |
 | 低 | 无 release tag | `__version__.py` 注释约定 `v1.7.3` tag，尚未打 |
 | 低 | 文档陈旧引用 | `scripts/accept_agent_bridge.py:10`、`tests/test_agent_tools.py:6` 指向 `docs/maintainer-notes.md §5`，该文档已无编号章节 |
 | 低 | 已知功能缺口（文档自陈） | Mermaid 未实现；未做跨浏览器真机验证（[content-features.md:11](maintainer/content-features.md#L11)） |
-| 信息 | `.pytest_cache` 的 `lastfailed` 已过期 | 其中 5 条（installed_source / real_mastery / install_guard）本次实跑全通过 |
 | 信息 | 单租户 | 一个实例服务一个学习者；多用户接入前需 per-spec 所有权与配额 |
 | 信息 | 计划排到“章” | 不排到知识点 |
 
+功能性缺口（PDF/PPT 入库、离线评分回传、`plan` 不可写等 32 条）不在本文件重复，
+见 [GAP-ANALYSIS.md](GAP-ANALYSIS.md)。
+
 ### 建议的下一步（按性价比排序）
 
-1. 建 `.wheel-venv` 跑一遍完整交付验收（`pip check` → `--check` → smoke → 全量 suite），把 L4 第一条变成“已通过”。
-2. 修掉两处 `§5` 陈旧引用（纯文档，一分钟）。
-3. 打 `v1.7.3` tag（与 `__version__.py` 约定对齐）。
-4. 若要用活书能力，先确认部署侧 `books.json` / `book-sections.json` / `book-figures.json` 三份输入在位。
+1. 比赛收口：真机蜂窝复验 + 补齐截图与 Qoder 证据位 + 五步计时，按
+   [competition/acceptance.md](competition/acceptance.md) 逐项打勾。
+2. 建 `.wheel-venv` 跑一遍完整交付验收（`pip check` → `--check` → smoke → 全量 suite），把上面第一条中风险变成“已通过”。
+3. 修掉两处 `§5` 陈旧引用（纯文档，一分钟）。
+4. 打 `v1.7.3` tag（与 `__version__.py` 约定对齐）。
+5. 若要用活书能力，先确认部署侧 `books.json` / `book-sections.json` / `book-figures.json` 三份输入在位。
 
 ---
 
@@ -202,6 +225,9 @@ Mastery 投影（2）、Calendar（1）、任务板（1）、Co-Writer（1）、
 .venv/Scripts/python.exe scripts/accept_all.py
 # 文档同步（改 SKILL.md 后必跑）
 .venv/Scripts/python.exe scripts/sync_skill_doc.py --check
+# 比赛演示站：构建 → 静态自检
+.venv/Scripts/python.exe scripts/build_demo_site.py --now 2026-11-27T21:00:00+08:00
+.venv/Scripts/python.exe scripts/verify_demo_site.py
 # 构建 wheel
 .venv/Scripts/python.exe -m pip wheel . --no-deps -w dist
 ```
@@ -222,4 +248,9 @@ Mastery 投影（2）、Calendar（1）、任务板（1）、Co-Writer（1）、
 | 图/滑块/对照表/符号表/多子图等渲染特性 | [docs/maintainer/content-features.md](maintainer/content-features.md) |
 | Mastery 投影、状态来源、Book 导入、弱项公式 | [docs/maintainer/core-state.md](maintainer/core-state.md) |
 | 活书 SVG 插图怎么做 | [skills/interactive-study-book-svg/SKILL.md](../skills/interactive-study-book-svg/SKILL.md) |
+| 比赛怎么验收、截图清单、失败预案 | [docs/competition/acceptance.md](competition/acceptance.md) |
+| 论坛帖正文（可提交版） | [docs/competition/forum-post.md](competition/forum-post.md) |
+| 演示站该有的样子与边界 | [docs/competition/demo-contract.md](competition/demo-contract.md) |
+| 怎么发布到 Qoder Sites、发布参数与实测结果 | [docs/competition/qoder-runbook.md](competition/qoder-runbook.md) |
+| 还缺什么能力、先补哪个 | [docs/GAP-ANALYSIS.md](GAP-ANALYSIS.md) |
 | 数据格式 | [spec_schema.json](../spec_schema.json) |
