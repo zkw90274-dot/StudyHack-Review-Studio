@@ -125,8 +125,8 @@ document.documentElement.scrollWidth <= window.innerWidth
 
 ## 4. 提交清单（11-30 18:00）
 
-- [ ] 公网 URL 已填入 `README.md` 顶部和 `forum-post.md` 第 4、6 节。
-- [ ] URL 在无痕窗口 + 手机蜂窝网络均返回 200；不是 `localhost` 或内网 IP。
+- [x] 公网 URL 已填入 `README.md` 顶部和 `forum-post.md` 第 4、6 节。
+- [ ] URL 在无痕窗口 + 手机蜂窝网络均返回 200；不是 `localhost` 或内网 IP。（无痕/未登录上下文已验证 200，手机蜂窝待本人补测）
 - [ ] 五步计时 ≤3 分钟；记录实际秒数：______ 秒。
 - [ ] 论坛帖已发布，六节齐全，链接可点，截图不裂。
 - [ ] GitHub 仓库可访问（公开，或给评委邀请）；README 顶部有比赛段。

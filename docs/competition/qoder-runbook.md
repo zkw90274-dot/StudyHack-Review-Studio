@@ -5,6 +5,25 @@
 > `qoder --help` / `qoder sites --help` 为准（官方文档站在本机被代理 TUN
 > 解析到 `198.18.x` fake-IP，无法直接抓取）。
 
+## 发布状态（2026-11-28 已上线）
+
+| 项 | 值 |
+|---|---|
+| 公网地址 | https://studyhack-review-studio-5dgujzq4080.qoder.zone |
+| 访问策略 | `public`（发布时为 `private`，随后单独改的） |
+| actionId | `d7e42619-9afa-4ce3-abc6-407348a0e7e2` |
+| siteId | `01a2215a-a080-79a3-92dc-e546e81e4235` |
+| 发布参数 | `projectRoot` = 仓库根，`webDirectory` = `site`，`spa` = false |
+| 本地描述文件 | `.StudyHack Review Studio.qoder.site`（已加入 `.gitignore`） |
+
+已验收：隔离浏览器上下文（无 Cookie、未登录）可打开；`#/`、`#/today`、`#/engineering`、`#/about`
+均可切换；三个题包页 200 且公式渲染正常；390×844 无横向溢出；控制台无 JS 报错。
+**未做**：真机蜂窝网络实测，需作者本人补一次。
+
+下面第 1–3 节是最初写的路径探测与 CLI 安装预案。实际发布没有装 CLI，走的是 Qoder 内置的
+Sites MCP 工具（`qoder_sites`：`get_context` → `prepare_site` → `publish_site` →
+`get_site_access` / `update_access_policy`）。保留这几节是为了下次换机器时仍能照做。
+
 ## 0. 本机事实（2026-11-27 核实）
 
 | 项 | 值 |
@@ -79,16 +98,21 @@ site/
     packs/demo-reconstruction.html
 ```
 
-发布时把 **`site/` 作为站点根目录**（不是仓库根）。若 Sites 只支持单文件，
-退回单文件方案：把 `index.html` 作为入口，题包页放在同目录并在页面内用相对链接。
+发布参数（已实测）：
+
+- `projectRoot` 保持**仓库根**，`webDirectory` 填 `site`。
+- `webDirectory` 不能是 `.`；也不要把 `projectRoot` 选成 `site/`，那样还得再套一层 `dist/`。
+- 多文件与子目录是原生支持的（单文件上限 50 MiB、总量 450 MiB、扫描 1 万文件）。本项目 10 个文件、最大 2.2 MB，不需要"单文件托管"兜底方案。
+- 新站默认 `private`，发布成功后再单独把访问策略改成 `public`；顺序做反会拿到一个匿名打不开的地址。
+- 站点地址以 `prepare_site` / `publish_site` 返回的 `host` 为准，不要预设域名形态。
 
 发布后检查：
 
-- 公网 URL 打开是落地页，不是目录列表
+- 公网 URL 打开是落地页（目录索引已关闭，`/packs/` 会回落到落地页而不是列目录）
 - `#/today` 能翻牌、自评、显示下次复习
-- `packs/*.html` 能打开
+- `packs/*.html` 能打开，公式渲染正常
 - 手机 390×844 无横向滚动
-- 控制台无 404 / JS 报错
+- 控制台无 404 / JS 报错（Sites 会向响应注入一段 watermark 脚本，属正常）
 
 ## 5. 留痕（作品帖需要）
 

@@ -32,6 +32,8 @@ review.sqlite3
 # Generated competition demo artifact (rebuild with scripts/build_demo_site.py)
 site/
 docs/competition/evidence/
+# Qoder Sites writes this descriptor when the demo is published
+*.qoder.site
 
 # OS / editor
 .DS_Store

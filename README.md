@@ -20,7 +20,7 @@
 
 **一句话**：Agent 出题，你自评，引擎管调度；同一份题包既能被 MCP 调用，也能打印/离线打开。
 
-- **公网演示**：[待填：Qoder Sites 公网 URL]（部署后填入）
+- **公网演示**：https://studyhack-review-studio-5dgujzq4080.qoder.zone
 - **五步演示（≤3 分钟）**：打开看今日 6 题 → 开始（答案隐藏）→ 揭示并自评 → 看完成页与弱项 → 打印单文件题包
 - **论坛帖**：[docs/competition/forum-post.md](docs/competition/forum-post.md)
 - **验收清单**：[docs/competition/acceptance.md](docs/competition/acceptance.md)

@@ -3,7 +3,7 @@
 > 2026 Qoder 高校创造力大赛 · StudyHack 学习科研赛道
 > 作者：[待填：姓名/昵称]，[待填：学校/专业/年级]
 > 仓库：https://github.com/zkw90274-dot/StudyHack-Review-Studio
-> 公网演示：[待填：Qoder Sites 公网 URL]
+> 公网演示：https://studyhack-review-studio-5dgujzq4080.qoder.zone
 > 提交截止：2026-11-30 18:00 · 决赛：2026-12-15
 
 ## 1. 自我介绍
@@ -52,7 +52,7 @@
 
 ## 4. 五步使用（五步内使用方法）
 
-公网演示：[待填：Qoder Sites 公网 URL]。不需要登录、安装或 API key。
+公网演示：https://studyhack-review-studio-5dgujzq4080.qoder.zone。不需要登录、安装或 API key。
 
 | 步 | 操作 | 预期看到 | 目标用时 |
 |---|---|---|---|
@@ -124,7 +124,7 @@ scripts/build_demo_site.py
 Qoder 侧的工作流（提交前按实际会话补齐证据）：
 
 1. 在 Qoder CN 中打开仓库，先读 `docs/competition/demo-contract.md`，再运行 `python scripts/build_demo_site.py`，检查 `site/` 的四个路由：`#/`、`#/today`、`#/engineering`、`#/about`。
-2. 把 `site/` 部署到 Qoder Sites，确认公网 URL 在未登录的浏览器和手机蜂窝网络下都能打开。
+2. 把 `site/` 发布到 Qoder Sites（站点根 = 仓库根，`webDirectory = site`），得到公网地址 https://studyhack-review-studio-5dgujzq4080.qoder.zone，访问策略改为公开。已核对：未登录隔离上下文可打开、`#/today` 与 `#/engineering` 正常、三个题包页 200、390 宽无横向溢出、控制台无 JS 报错；真机蜂窝网络一项提交前由作者本人补测。
 3. 在 Qoder 会话里处理 [待填：具体整合问题，例如静态路径 / 移动端布局 / 打印样式]，对应改动 [待填：文件或 commit]。
 4. 用真机走完五步，按 `docs/competition/acceptance.md` 记录结果；修复后重新部署。
 
@@ -144,7 +144,7 @@ Qoder 侧的工作流（提交前按实际会话补齐证据）：
 
 | 项 | 值 | 状态 |
 |---|---|---|
-| 公网演示 | [待填：Qoder Sites 公网 URL] | 部署后填 |
+| 公网演示 | https://studyhack-review-studio-5dgujzq4080.qoder.zone | 已发布（公开访问） |
 | 代码仓库 | https://github.com/zkw90274-dot/StudyHack-Review-Studio | 公开性待确认 |
 | 天池论坛帖 | [待填：天池论坛帖链接] | 发布后填 |
 | 引擎 | `deeptutor-review==1.7.3`（wheel build tag 8） | 已验 |
