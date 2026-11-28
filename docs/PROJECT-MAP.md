@@ -17,7 +17,7 @@
 | 依赖边界 | 运行时不依赖 DeepTutor 核心；保留 `deeptutor` 顶层包名只为兼容既有题包 |
 | 当前状态 | `main` 已公开，与 origin 同步；比赛演示站已上线并公开访问：https://studyhack-review-studio-5dgujzq4080.qoder.zone；源树测试 1573 通过 / 8 跳过（含 4 个比赛样课测试）；console `--check`、stdio smoke、`accept_all.py` 5/5 全通 |
 | 一条命令验证 | `.venv/Scripts/python.exe examples/demo/smoke.py`（离线、不接模型、不碰真实数据） |
-| 下一步该干什么 | 比赛侧只差真机蜂窝复验与证据截图；工程侧见 L4 的「未完成 / 风险清单」与「建议的下一步」 |
+| 下一步该干什么 | 比赛侧论坛帖已提交天池（审核中），7 张截图与 Qoder 证据已接、真机蜂窝已复验；只差五步计时秒数记录与帖子过审。工程侧见 L4 的「未完成 / 风险清单」与「建议的下一步」 |
 
 ---
 
@@ -180,8 +180,8 @@ Mastery 投影（2）、Calendar（1）、任务板（1）、Co-Writer（1）、
 | 托管 | Qoder Sites；`projectRoot` = 仓库根，`webDirectory` = `site`，`spa` = false |
 | 访问策略 | `public`（发布时为 `private`，随后单独放开） |
 | 构建入口 | `scripts/build_demo_site.py` → `site/`（已 gitignore，不入库） |
-| 已验证 | 未登录隔离上下文 200；`#/`、`#/today`、`#/engineering`、`#/about` 可切换；三个题包页 200 且公式渲染；390×844 无横向溢出；控制台无 JS 报错 |
-| 未验证 | 真机蜂窝网络；五步计时秒表；证据截图仍为占位符 |
+| 已验证 | 未登录隔离上下文 200；`#/`、`#/today`、`#/engineering`、`#/about` 可切换；三个题包页 200 且公式渲染；390×844 无横向溢出；控制台无 JS 报错；真机蜂窝 5G 可打开（作者实测）；7 张截图（01–07）与 Qoder 会话/部署证据已接入论坛帖 |
+| 未验证 | 五步计时具体秒数（作者实测 ≤3 分钟通过，未记录数值）；天池论坛帖过审 |
 
 演示站的定位是**静态切片**：队列与三档日期由真实 `ReviewService` 在构建期算好，
 评分只写 `localStorage`，不回传调度器。这条边界在
@@ -191,8 +191,8 @@ Mastery 投影（2）、Calendar（1）、任务板（1）、Co-Writer（1）、
 
 | 级别 | 事项 | 说明 |
 |---|---|---|
-| 高（比赛） | 证据位仍是占位符 | 论坛帖里 7 张截图与 4 处 Qoder 证据位待替换；拿不到就删表述，不用推测补 |
-| 中（比赛） | 真机蜂窝未复验 | 当前结论来自无登录隔离浏览器上下文，是等价验证，不等同真机蜂窝 |
+| 已解决（比赛） | 证据位 | 7 张截图（01–07）与 Qoder 会话/部署证据已接入论坛帖；01/02/07 为真机蜂窝，03–06 为 390×844 模拟器视口 |
+| 低（比赛） | 五步计时秒数未记录 | 作者实测 ≤3 分钟通过，但验收表 D2/§7 的秒数空着；补一个数值即可 |
 | 中 | **未做全新 wheel 环境验收** | 现有 `.venv` 是**普通 wheel 安装**（`direct_url.json` 指向 `dist/*.whl`），三份关键文件与 `src` 哈希一致；但 `README.dev.md` 要求的 `.wheel-venv` 全量流程尚未跑，属“待复核”而非“已通过” |
 | 低 | 无 release tag | `__version__.py` 注释约定 `v1.7.3` tag，尚未打 |
 | 低 | 文档陈旧引用 | `scripts/accept_agent_bridge.py:10`、`tests/test_agent_tools.py:6` 指向 `docs/maintainer-notes.md §5`，该文档已无编号章节 |
@@ -205,7 +205,7 @@ Mastery 投影（2）、Calendar（1）、任务板（1）、Co-Writer（1）、
 
 ### 建议的下一步（按性价比排序）
 
-1. 比赛收口：真机蜂窝复验 + 补齐截图与 Qoder 证据位 + 五步计时，按
+1. 比赛收口：记录五步计时秒数（D2/§7）、等天池帖过审后把状态改「已发布」，按
    [competition/acceptance.md](competition/acceptance.md) 逐项打勾。
 2. 建 `.wheel-venv` 跑一遍完整交付验收（`pip check` → `--check` → smoke → 全量 suite），把上面第一条中风险变成“已通过”。
 3. 修掉两处 `§5` 陈旧引用（纯文档，一分钟）。
@@ -250,6 +250,7 @@ Mastery 投影（2）、Calendar（1）、任务板（1）、Co-Writer（1）、
 | 活书 SVG 插图怎么做 | [skills/interactive-study-book-svg/SKILL.md](../skills/interactive-study-book-svg/SKILL.md) |
 | 比赛怎么验收、截图清单、失败预案 | [docs/competition/acceptance.md](competition/acceptance.md) |
 | 论坛帖正文（可提交版） | [docs/competition/forum-post.md](competition/forum-post.md) |
+| 天池粘贴版（外链图改绝对地址、去内部备注） | [docs/competition/forum-post-tianchi.md](competition/forum-post-tianchi.md) |
 | 演示站该有的样子与边界 | [docs/competition/demo-contract.md](competition/demo-contract.md) |
 | 怎么发布到 Qoder Sites、发布参数与实测结果 | [docs/competition/qoder-runbook.md](competition/qoder-runbook.md) |
 | 还缺什么能力、先补哪个 | [docs/GAP-ANALYSIS.md](GAP-ANALYSIS.md) |
