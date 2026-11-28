@@ -1,6 +1,6 @@
 # StudyHack Review Studio：Agent 出题，你自评，一张纸也能复习
 
-> **天池编辑说明（发布前删除）**：正文中的 `【上传图片：...】` 是图片占位符。请用天池编辑器逐张上传 `docs/competition/screenshots/` 下的同名文件，上传后删除占位文字；保存后用无痕窗口确认每张图可见。
+> **本文件已停用，不要直接粘贴。** 请使用 [forum-post-tianchi-final.md](forum-post-tianchi-final.md)：图片已上传天池图床，正文 12 处引用已在编辑器预览中验证。
 
 
 > 2026 Qoder 高校创造力大赛 · StudyHack 学习科研赛道
@@ -60,7 +60,7 @@
 | 步 | 操作 | 预期看到 | 目标用时 |
 |---|---|---|---|
 | 1 | 打开公网 URL | 今天 6 题 / 3 个题包 / 约 8 分钟 | 10 秒 |
-| 2 | 点“开始今天的复习” | 第 1 题，答案和解析默认隐藏 | 15 秒 |
+| 2 | 点“开始今日复习” | 第 1 题，答案和解析默认隐藏 | 15 秒 |
 | 3 | 点“显示答案”，自评 不会 / 费劲 / 会了 | 解析展开；显示该档的下次复习日期（如“3 天后”，日期以页面为准） | 40 秒 |
 | 4 | 做完剩余 5 题 | 完成页：good / hard / again 计数 + 最弱概念 | 90 秒 |
 | 5 | 点题包链接，打开单文件 HTML，浏览器打印 | 可打印/离线保存的题包页 | 25 秒 |
@@ -149,7 +149,7 @@ Qoder 侧的工作流（提交前按实际会话补齐证据）：
 |---|---|---|
 | 公网演示 | https://studyhack-review-studio-5dgujzq4080.qoder.zone | 已发布（公开访问） |
 | 代码仓库 | https://github.com/zkw90274-dot/StudyHack-Review-Studio | 已公开（匿名可访问） |
-| 天池论坛帖 | https://tianchi.aliyun.com/forum/post/1113089 | 已提交（审核中） |
+| 天池论坛帖 | https://tianchi.aliyun.com/forum/post/1113089 | 已通过复核 |
 | 引擎 | `deeptutor-review==1.7.3`（wheel build tag 8） | 已验 |
 | MCP 工具 | 20 | 已验 |
 | SQLite schema | v9 | 已验 |
@@ -169,7 +169,7 @@ capabilities      : read_only=False attempts=True plan=True generate=True export
 ready: standalone review runtime is enabled
 ```
 
-截图清单（天池版需用编辑器逐张上传；仓库版保留相对路径。图片放在 `docs/competition/screenshots/`，已确认不含账号信息）：
+截图清单（本文件为旧版占位稿，不要粘贴；可直接粘贴版见 [forum-post-tianchi-final.md](forum-post-tianchi-final.md)。图片放在 `docs/competition/screenshots/`，已确认不含账号信息）：
 
 | 编号 | 内容 | 证据位 |
 |---|---|---|
@@ -188,6 +188,6 @@ Qoder 证据位：
 - Qoder Sites 部署记录：见 [qoder-runbook.md](qoder-runbook.md)（actionId `d7e42619-9afa-4ce3-abc6-407348a0e7e2`、siteId `01a2215a-a080-79a3-92dc-e546e81e4235`、`webDirectory=site`、公开访问）；部署成功页截图：【上传图片：Qoder Sites 部署成功页（如有）】
 - 修复 diff/commit：`ce87487`（演示模板重构——落地页 / 今日页 / 完成页布局与打印样式，MathJax 按需加载）
 
-以上只列可复现或可截图的项。天池版的图片需用编辑器上传后替换；仓库版保留相对路径。如果某项拿不到证据，就删掉对应表述，不用推测补。比赛截止 2026-11-30 18:00，决赛 2026-12-15。
+以上只列可复现或可截图的项。本文件保留旧版占位内容用于追溯；实际提交请使用 [forum-post-tianchi-final.md](forum-post-tianchi-final.md)，图片已上传天池图床。如果某项拿不到证据，就删掉对应表述，不用推测补。比赛截止 2026-11-30 18:00，决赛 2026-12-15。
 
 如果只能记住一件事：**复习的瓶颈不在算法，在入口。** 把入口放进 Agent，把出口做成一张能打印的纸。

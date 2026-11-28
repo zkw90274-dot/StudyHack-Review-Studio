@@ -2,7 +2,7 @@
 
 > 目标：在 2026-11-30 18:00 前，用可复现的证据证明：公网演示可用、五步可在 3 分钟内走完、站点零外部依赖、题包来自真实引擎、工程证据可查、论坛帖完整。
 >
-> 关联：[demo-contract.md](demo-contract.md) · [forum-post.md](forum-post.md) · [forum-post-tianchi.md](forum-post-tianchi.md) · [PROJECT-MAP.md](../PROJECT-MAP.md) · [GAP-ANALYSIS.md](../GAP-ANALYSIS.md)
+> 关联：[demo-contract.md](demo-contract.md) · [forum-post.md](forum-post.md) · [forum-post-tianchi-final.md](forum-post-tianchi-final.md)（可直接粘贴） · [PROJECT-MAP.md](../PROJECT-MAP.md) · [GAP-ANALYSIS.md](../GAP-ANALYSIS.md)
 
 ## 0. 时间冻结点
 
@@ -25,7 +25,7 @@
 | D3 | 零外部依赖 | 无 CDN、外链字体、分析脚本；Network 面板全部同源；题包页单文件可离线打开 | Network 截图 + 离线打开记录 | [~] 静态扫描通过，Network 截图待补 |
 | D4 | 真实引擎产物 | `site/manifest.json` 的 engine 为 `deeptutor-review 1.7.3`、tools 20；题包页由 `ReviewService.export()` 生成；无手写假题包 | manifest + 构建日志 + 抽查 pack HTML | [x] manifest 已核 |
 | D5 | 工程证据 | `--check` 输出、1573 passed / 8 skipped、20 工具、SQLite v9 可在工程页/仓库复核 | 截图 06 + 仓库链接 | [x] 数据已验，截图 06 已接 |
-| D6 | 论坛帖 | 六节齐全：自我介绍 / 作品是什么 / 为什么做 / 五步使用 / 技术与 Qoder 开发过程 / 链接与证据 | 论坛帖链接 | [~] 已提交天池（审核中）；图片与占位符按 `forum-post-tianchi.md` 在编辑器内修正后复验 |
+| D6 | 论坛帖 | 六节齐全：自我介绍 / 作品是什么 / 为什么做 / 五步使用 / 技术与 Qoder 开发过程 / 链接与证据 | 论坛帖链接 + 线上复核 | [x] 已通过复核；1–6 节齐全，线上 14 张图全部加载、0 裂图，占位符 0 处，三处叙事新版已确认 |
 
 任一项失败 = 不提交，先修复。
 
@@ -128,14 +128,14 @@ document.documentElement.scrollWidth <= window.innerWidth
 - [x] 公网 URL 已填入 `README.md` 顶部和 `forum-post.md` 第 4、6 节。
 - [x] URL 在无痕窗口 + 手机蜂窝网络均返回 200；不是 `localhost` 或内网 IP。（无痕/未登录上下文已验证 200，真机蜂窝 5G 作者实测）
 - [~] 五步计时 ≤3 分钟；作者实测通过，记录实际秒数：______ 秒（待记）。
-- [~] 论坛帖已提交天池，六节齐全，审核中；过审后核链接可点、截图不裂。
+- [x] 论坛帖已提交天池并通过复核；六节齐全，线上 14 张图全部加载、0 裂图，占位符 0 处，三处叙事新版已确认。
 - [x] GitHub 仓库可访问（公开，或给评委邀请）；README 顶部有比赛段。（已转 public，匿名访问 200）
 - [x] Qoder 证据位全部替换：会话截图 1–3、部署记录（actionId/siteId）、修复 commit `ce87487`。
 - [x] `site/manifest.json` 与 `--check` 输出一致；测试数 1573/8。（2026-11-28 复核：1573 passed / 8 skipped、20 工具、`--check` 脱敏）
-- [ ] 天池帖图片已用编辑器逐张上传，正文无「待填/待补」，5.3 节 URL 无坏链；按 `forum-post-tianchi.md` 复验。
+- [x] 天池终稿 `forum-post-tianchi-final.md` 已生成；10 张图片已上传天池图床，正文 12 处引用在编辑器预览中全部加载，无「待填/待补」。
 - [ ] 视频（可选）：如录制，按大赛要求时长/清晰度；上传后把链接放进论坛帖。
 - [ ] 提交回执截图保存；记录提交时间。
-- [ ] 提交后冻结 URL；如必须重新部署，重跑第 2 节 smoke 并更新帖子。
+- [x] 提交后冻结 URL（2026-11-28）：公网演示与帖子链接已核；如必须重新部署，重跑第 2 节 smoke 并更新帖子。
 
 建议 17:00 前提交，留 1 小时处理验证码、审核或网络问题。
 
@@ -167,6 +167,8 @@ document.documentElement.scrollWidth <= window.innerWidth
 | 日期 | 验收人 | URL | 五步秒数 | 结果 | 备注 |
 |---|---|---|---|---|---|
 | 2026-11-28 | 助手（自动化） | https://studyhack-review-studio-5dgujzq4080.qoder.zone | 未计时 | 发布 + 静态/路由通过 | 未登录隔离上下文 200；`#/today` 揭示→自评→`localStorage` 写入正常；三题包页 200 且公式渲染；390×844 无横向溢出；控制台无 JS 报错（题包页有 6 条缺 id/name 的无障碍提示）。真机蜂窝与五步计时未做。 |
-| 2026-11-28 | 作者（真机 + 模拟器） | 同上 | 通过（未记数值） | 真机蜂窝 5G 可打开；五步走完；7 截图定稿；论坛帖提交天池审核中 | 01/02/07 为真机蜂窝，03–06 为 390×844 模拟器视口（Playwright + 系统 Chrome 自截）；帖子 https://tianchi.aliyun.com/forum/post/1113089 |
+| 2026-11-28 | 作者（真机 + 模拟器） | 同上 | 通过（未记数值） | 真机蜂窝 5G 可打开；五步走完；7 截图定稿；论坛帖提交天池（后续通过复核） | 01/02/07 为真机蜂窝，03–06 为 390×844 模拟器视口（Playwright + 系统 Chrome 自截）；帖子 https://tianchi.aliyun.com/forum/post/1113089 |
+| 2026-11-28 | 助手（自动化） | 天池新建帖编辑页 | — | 终稿图片复验通过 | `forum-post-tianchi-final.md` 已载入空白编辑页；10 个天池图床 URL 均返回 200 `image/jpeg`，12 处图片引用全部加载；未点击发布。 |
+| 2026-11-28 | 线上复核 | https://tianchi.aliyun.com/forum/post/1113089 | — | 已通过复核 | 14 张图全部加载、0 裂图；占位符 0 处；1–6 节齐全；三处叙事新版确认；控制台 4 个错误均来自天池自身，无图片 401 或资源失败。 |
 
 签名/日期：____________________
