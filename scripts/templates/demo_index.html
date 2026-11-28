@@ -14,7 +14,6 @@ window.MathJax = {
   options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
 };
 </script>
-<script defer src="assets/tex-svg.js"></script>
 <style>
 :root{
   --ink:#14161a;
@@ -120,6 +119,7 @@ p:last-child,ul:last-child,ol:last-child{margin-bottom:0}
   letter-spacing:-.015em;
 }
 .brand > span:last-child{min-width:0;overflow-wrap:anywhere}
+.brand-short,.nav-short{display:none}
 .brand:hover{color:var(--accent-strong)}
 .brand-mark{
   display:grid;
@@ -260,12 +260,12 @@ main:focus{outline:none}
 }
 .hero-copy{min-width:0}
 .hero h1{
-  max-width:12ch;
-  margin:0 0 22px;
-  font-size:clamp(2.25rem,5.2vw,4.35rem);
+  max-width:15ch;
+  margin:0 0 20px;
+  font-size:clamp(2.1rem,4.6vw,3.9rem);
   font-weight:700;
-  line-height:1.06;
-  letter-spacing:-.055em;
+  line-height:1.08;
+  letter-spacing:-.05em;
 }
 .hero h1 em{
   color:var(--accent-strong);
@@ -284,6 +284,35 @@ main:focus{outline:none}
   font-size:.82rem;
 }
 .hero-actions{margin-top:28px}
+.scene-strip{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  margin:clamp(26px,4vw,40px) 0 0;
+  border:1px solid var(--hairline);
+  border-radius:var(--radius);
+  background:var(--card);
+  box-shadow:var(--card-highlight);
+  overflow:hidden;
+}
+.scene{min-width:0;padding:18px 22px}
+.scene + .scene{border-left:1px solid var(--hairline)}
+.scene dt{
+  margin:0;
+  color:var(--accent-strong);
+  font-family:var(--mono);
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.1em;
+}
+.scene dd{margin:7px 0 0;font-size:.95rem;font-weight:650;line-height:1.55}
+.scene .scene-sub{
+  display:block;
+  margin-top:5px;
+  color:var(--muted);
+  font-size:.8rem;
+  font-weight:400;
+  line-height:1.6;
+}
 .today-sheet{
   position:relative;
   min-width:0;
@@ -376,6 +405,8 @@ main:focus{outline:none}
   padding:0;
 }
 .step{
+  display:flex;
+  flex-direction:column;
   min-width:0;
   padding:20px 18px;
   border:1px solid var(--hairline);
@@ -384,16 +415,34 @@ main:focus{outline:none}
   box-shadow:var(--card-highlight);
 }
 .step-num{
-  display:block;
-  margin-bottom:22px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:26px;
+  height:26px;
+  margin-bottom:14px;
+  border:1px solid var(--accent);
+  border-radius:50%;
   color:var(--accent-strong);
   font-family:var(--mono);
-  font-size:.68rem;
+  font-size:.7rem;
   font-weight:700;
-  letter-spacing:.08em;
 }
 .step h3{margin:0 0 8px;font-size:1rem;line-height:1.35}
 .step p{margin:0;color:var(--muted);font-size:.82rem;line-height:1.65}
+.step-out{
+  display:inline-flex;
+  align-items:center;
+  align-self:flex-start;
+  margin-top:14px;
+  padding:3px 9px;
+  border:1px solid var(--hairline);
+  border-radius:999px;
+  background:var(--card-soft);
+  color:var(--muted);
+  font-size:.72rem;
+  line-height:1.5;
+}
 .pack-grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));
@@ -487,9 +536,33 @@ main:focus{outline:none}
 .chip strong{color:var(--ink);font-weight:700}
 .queue-progress{
   display:grid;
-  gap:9px;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:center;
+  gap:2px 20px;
   margin:24px 0 0;
+  padding:15px 20px;
+  border:1px solid var(--hairline);
+  border-radius:var(--radius-inner);
+  background:var(--card);
+  box-shadow:var(--card-highlight);
 }
+.progress-figure{
+  display:flex;
+  align-items:baseline;
+  gap:6px;
+  margin:0;
+  font-family:var(--mono);
+  font-variant-numeric:tabular-nums;
+}
+.progress-figure b{
+  color:var(--ink);
+  font-size:2.1rem;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:-.05em;
+}
+.progress-figure span{color:var(--muted);font-size:.88rem;font-weight:650}
+.progress-meta{min-width:0}
 .progress-head{
   display:flex;
   align-items:baseline;
@@ -505,8 +578,10 @@ main:focus{outline:none}
 }
 .progress-hint{margin:0;color:var(--muted);font-size:.76rem}
 .progress-track{
+  grid-column:1 / -1;
   width:100%;
-  height:8px;
+  height:6px;
+  margin-top:12px;
   overflow:hidden;
   border-radius:999px;
   background:var(--hairline);
@@ -566,6 +641,7 @@ main:focus{outline:none}
   margin:0 0 16px;
   font-size:clamp(1.2rem,2vw,1.5rem);
 }
+.h2-total{color:var(--muted);font-size:.78rem;font-weight:500;letter-spacing:0}
 .item-card .item-top + h2{margin-top:20px}
 .difficulty{
   flex:0 0 auto;
@@ -693,15 +769,29 @@ main:focus{outline:none}
   gap:9px;
 }
 .rating-button{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1px;
   flex:1 1 108px;
   min-width:0;
-  min-height:50px;
-  padding:8px 12px;
+  min-height:56px;
+  padding:7px 12px;
   border:1px solid var(--hairline);
-  border-radius:999px;
-  font-size:.9rem;
+  border-radius:var(--radius-inner);
+  font-size:.92rem;
   font-weight:650;
+  line-height:1.3;
   cursor:pointer;
+}
+.rating-when{
+  color:inherit;
+  font-family:var(--mono);
+  font-size:.68rem;
+  font-weight:600;
+  letter-spacing:0;
+  opacity:.78;
 }
 .rating-button[data-rating="again"]{background:var(--bad-soft);border-color:#e5c4c4;color:var(--bad)}
 .rating-button[data-rating="hard"]{background:var(--warn-soft);border-color:#e7d2a8;color:var(--warn)}
@@ -714,15 +804,28 @@ main:focus{outline:none}
 }
 .rating-button:disabled{cursor:default;opacity:.62}
 .next-review{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:4px 10px;
   margin:16px 0 0;
-  padding:13px 15px;
-  border:1px solid var(--hairline);
+  padding:14px 16px;
+  border:1px solid #bcdcc8;
   border-radius:var(--radius-inner);
-  background:var(--card-soft);
-  color:var(--ink);
+  background:var(--ok-soft);
+  color:var(--ok);
   font-weight:650;
-  line-height:1.65;
+  line-height:1.6;
 }
+.next-review .next-when{
+  font-family:var(--mono);
+  font-size:1.15rem;
+  font-weight:700;
+  letter-spacing:-.02em;
+}
+.next-review .next-date{color:var(--ink);font-size:.86rem;font-weight:650}
+.next-review.is-warn{border-color:#e7d2a8;background:var(--warn-soft);color:var(--warn)}
+.next-review.is-bad{border-color:#e5c4c4;background:var(--bad-soft);color:var(--bad)}
 .next-row{
   display:flex;
   flex-wrap:wrap;
@@ -777,6 +880,51 @@ main:focus{outline:none}
   border-top:1px solid var(--hairline);
 }
 .completion-block h3{margin:0 0 10px;font-size:1rem}
+.block-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:4px 14px;
+  margin-bottom:10px;
+}
+.block-head h3{margin:0}
+.block-rule{color:var(--muted);font-size:.74rem;line-height:1.5}
+.schedule-list{
+  display:grid;
+  gap:0;
+  margin:10px 0 0;
+  padding:0;
+  list-style:none;
+  border-top:1px solid var(--hairline);
+}
+.schedule-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto auto;
+  align-items:baseline;
+  gap:4px 14px;
+  padding:9px 0;
+  border-bottom:1px solid var(--hairline);
+  font-size:.85rem;
+  line-height:1.5;
+}
+.schedule-name{min-width:0;overflow-wrap:anywhere}
+.schedule-rating{
+  padding:1px 8px;
+  border:1px solid var(--hairline);
+  border-radius:999px;
+  background:var(--card-soft);
+  color:var(--muted);
+  font-size:.72rem;
+  white-space:nowrap;
+}
+.schedule-date{
+  color:var(--ink);
+  font-family:var(--mono);
+  font-size:.78rem;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
 .weak-list{
   display:flex;
   flex-wrap:wrap;
@@ -988,6 +1136,7 @@ main:focus{outline:none}
   gap:14px;
   margin-top:26px;
 }
+.about-grid .panel:last-child:nth-child(odd){grid-column:1 / -1}
 .about-grid .panel p{color:var(--ink);font-size:.92rem;line-height:1.78}
 .about-grid .panel p + p{margin-top:12px}
 .about-grid .panel p.note{color:var(--muted);font-size:.82rem}
@@ -1012,6 +1161,7 @@ main:focus{outline:none}
   font-size:.75rem;
   font-weight:700;
 }
+.print-head{display:none}
 .site-foot{
   border-top:1px solid var(--hairline);
   background:var(--card-soft);
@@ -1056,17 +1206,57 @@ main:focus{outline:none}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:880px){
-  .hero{grid-template-columns:1fr;align-items:start}
-  .today-sheet{max-width:600px;width:100%}
+  .hero{grid-template-columns:1fr;align-items:start;gap:26px;padding-top:clamp(4px,2vw,16px)}
+  .hero h1{max-width:18ch;font-size:clamp(1.9rem,7vw,2.6rem);margin-bottom:14px}
+  .hero-pitch{font-size:.98rem;line-height:1.7}
+  .hero-actions{margin-top:20px;gap:8px 10px}
+  .hero-note{margin-top:12px}
+  .today-sheet{max-width:600px;width:100%;padding:20px}
+  .scene-strip{grid-template-columns:1fr}
+  .scene + .scene{border-left:0;border-top:1px solid var(--hairline)}
   .evidence-grid{grid-template-columns:1fr}
   .site-foot-inner{grid-template-columns:1fr}
-  .site-nav{margin-left:0;width:100%;justify-content:flex-start}
+  .site-nav{margin-left:auto}
+}
+@media (max-width:700px){
+  .site-head-inner{flex-wrap:nowrap;gap:0 10px}
+  .brand-full{display:none}
+  .brand-short{display:inline}
+  .site-nav{margin-left:auto;flex-wrap:nowrap;gap:0 2px}
+  .nav-full{display:none}
+  .nav-short{display:inline}
+  .site-nav a{padding:0 9px;font-size:.82rem}
+  .page{padding-top:18px}
+  .page-intro{padding-bottom:12px}
+  .page-intro .eyebrow{display:none}
+  .page-intro h1{font-size:clamp(1.4rem,5.6vw,1.75rem);margin-bottom:8px}
+  .page-intro .lede{font-size:.85rem;line-height:1.6}
+  .meta-chips{margin-top:10px;gap:6px}
+  .chip{font-size:.73rem;min-height:28px;padding:2px 9px}
+  .queue-progress{margin-top:16px;padding:12px 16px;gap:0 14px}
+  .progress-figure b{font-size:1.7rem}
+  .progress-figure span{font-size:.8rem}
+  .progress-track{margin-top:9px}
+  .progress-hint{display:none}
+  .stage{margin-top:16px}
+  .item-card{padding:16px}
+  .stem{line-height:1.75;font-size:1rem}
+  .options{margin-top:14px;gap:7px}
+  .option{padding:11px 12px;line-height:1.6}
+  .item-actions{margin-top:18px}
+  .item-card .item-top{padding-bottom:10px}
+  .item-card .item-top + h2{margin-top:10px;margin-bottom:8px}
+  .item-kicker{font-size:.68rem;line-height:1.5}
+  .item-kicker .dot,.item-kicker .kicker-pack{display:none}
 }
 @media (max-width:560px){
   .steps{grid-template-columns:1fr}
   .hero-actions .button{width:100%}
   .about-grid{grid-template-columns:1fr}
-  .result-grid{grid-template-columns:1fr}
+  .result{padding:11px}
+  .result-value{font-size:1.3rem}
+  .schedule-row{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+  .schedule-date{grid-column:1 / -1;color:var(--muted)}
   .page{padding-bottom:64px}
   .section-head{display:block}
   .section-head .lede{margin-top:8px}
@@ -1078,9 +1268,11 @@ main:focus{outline:none}
   .page{width:calc(100% - 28px)}
   .site-foot-inner{width:calc(100% - 28px)}
   .today-sheet{padding:20px}
-  .item-card{padding:18px}
+  .item-card{padding:16px}
   .option{padding:11px 12px}
-  .rating-button{flex-basis:100%}
+  .rating-button{flex-basis:calc(33.333% - 6px);padding:7px 6px;font-size:.85rem}
+  .rating-when{font-size:.64rem}
+  .schedule-name{font-size:.82rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -1116,6 +1308,19 @@ main:focus{outline:none}
   a{color:#000;text-decoration:none}
   .progress-fill{background:#000!important}
   .result-grid,.result{border-color:#bbb;background:#fff}
+  .queue-progress,.progress-figure b{color:#000}
+  .progress-track,.progress-hint{display:none!important}
+  .rating-group:not([hidden]){display:block!important;border-top:0;margin-top:0;padding-top:0}
+  .rating-prompt,.rating-buttons{display:none!important}
+  .next-review:not([hidden]){display:flex!important;border:1px solid #bbb!important;background:#fff!important;color:#000!important}
+  .next-review .next-when{font-size:12pt}
+  .schedule-row{break-inside:avoid}
+  .step{break-inside:avoid}
+  .item-actions,.block-head .block-rule{display:none!important}
+  .print-head{display:block!important}
+  .print-head p{margin:0}
+  .print-brand{font-size:10pt;font-weight:700;letter-spacing:.02em}
+  .print-meta{color:#444;font-size:8.5pt;margin-top:2px!important;padding-bottom:8px;border-bottom:1px solid #bbb;margin-bottom:14px!important}
 }
 </style>
 </head>
@@ -1125,13 +1330,14 @@ main:focus{outline:none}
   <div class="site-head-inner">
     <a class="brand" href="#/" aria-label="StudyHack Review Studio 首页">
       <span class="brand-mark" aria-hidden="true">SH</span>
-      <span>StudyHack Review Studio</span>
+      <span class="brand-full">StudyHack Review Studio</span>
+      <span class="brand-short" aria-hidden="true">StudyHack</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
-      <a href="#/" data-route="/">概览</a>
-      <a href="#/today" data-route="/today">今日复习</a>
-      <a href="#/engineering" data-route="/engineering">工程证据</a>
-      <a href="#/about" data-route="/about">关于</a>
+      <a href="#/" data-route="/" aria-label="概览"><span class="nav-full">概览</span><span class="nav-short">概览</span></a>
+      <a href="#/today" data-route="/today" aria-label="今日复习"><span class="nav-full">今日复习</span><span class="nav-short">今日</span></a>
+      <a href="#/engineering" data-route="/engineering" aria-label="工程证据"><span class="nav-full">工程证据</span><span class="nav-short">证据</span></a>
+      <a href="#/about" data-route="/about" aria-label="关于"><span class="nav-full">关于</span><span class="nav-short">关于</span></a>
     </nav>
   </div>
 </header>
@@ -1146,6 +1352,10 @@ main:focus{outline:none}
   </noscript>
   <div id="app"></div>
 </main>
+<div class="print-head" aria-hidden="true">
+  <p class="print-brand">StudyHack Review Studio · 比赛演示</p>
+  <p class="print-meta">构建时间 {{GENERATED_AT}} · 本地静态快照 · 评分仅存于浏览器</p>
+</div>
 <footer class="site-foot">
   <div class="site-foot-inner">
     <div>
@@ -1219,13 +1429,7 @@ main:focus{outline:none}
 
     renderRoute(false);
     window.addEventListener('scroll', updateBackTopVisibility, { passive: true });
-    window.addEventListener('load', function () {
-      typesetMath(app);
-      updateBackTopVisibility();
-    }, { once: true });
-    document.addEventListener('DOMContentLoaded', function () {
-      typesetMath(app);
-    }, { once: true });
+    updateBackTopVisibility();
   }
 
   function loadDemoData() {
@@ -1313,7 +1517,9 @@ main:focus{outline:none}
     }
 
     updateBackTopVisibility();
-    typesetMath(app);
+    if (state.route === '/today') {
+      ensureMathJax(app);
+    }
 
     if (shouldFocus) {
       scrollToTop(false);
@@ -1376,15 +1582,15 @@ main:focus{outline:none}
 
     var hero = makeEl('section', 'hero');
     var copy = makeEl('div', 'hero-copy');
-    var heading = makeEl('h1', null, '复习的下一步，');
+    var heading = makeEl('h1', null, '期末前，把学过的课');
     heading.tabIndex = -1;
     heading.appendChild(makeEl('br'));
-    heading.appendChild(makeEl('em', null, '由你刚才的判断决定。'));
+    heading.appendChild(makeEl('em', null, '按记忆曲线复习一遍。'));
 
     append(copy,
       makeEl('p', 'eyebrow', 'StudyHack Review Studio / 比赛演示'),
       heading,
-      makeEl('p', 'hero-pitch', 'Agent 出题，你自评，引擎管调度；同一份题包既能被 MCP 调用，也能打印/离线打开。')
+      makeEl('p', 'hero-pitch', '给大学生用的间隔复习工具：Agent 从你的课程材料出题，你自己判断「会了 / 费劲 / 不会」，引擎据此安排下次复习。同一份题包既能被 MCP 调用，也能打印或离线打开。')
     );
 
     var actions = makeEl('div', 'action-row hero-actions');
@@ -1399,8 +1605,26 @@ main:focus{outline:none}
     var sheet = buildTodaySheet(today, packs);
     append(hero, copy, sheet);
 
-    append(page, hero, buildHowToSection(), buildPacksSection(packs));
+    append(page, hero, buildSceneStrip(), buildHowToSection(), buildPacksSection(packs));
     app.appendChild(page);
+  }
+
+  function buildSceneStrip() {
+    var strip = makeEl('dl', 'scene-strip');
+    var rows = [
+      ['谁在用', '大学生 / 备考的课程学习者', '一段讲义、一章笔记，都能变成题包'],
+      ['什么场景', '期末周、课程测验前，每天 5–10 分钟', '通勤、课间、睡前都能做完一轮'],
+      ['得到什么', '弱项清单 + 下次复习日期', '哪里没掌握、什么时候再来，一眼看清']
+    ];
+    for (var i = 0; i < rows.length; i += 1) {
+      var cell = makeEl('div', 'scene');
+      append(cell,
+        makeEl('dt', null, rows[i][0]),
+        append(makeEl('dd', null, rows[i][1]), makeEl('span', 'scene-sub', rows[i][2]))
+      );
+      strip.appendChild(cell);
+    }
+    return strip;
   }
 
   function buildTodaySheet(today, packs) {
@@ -1439,19 +1663,19 @@ main:focus{outline:none}
     var section = makeEl('section', 'section');
     section.setAttribute('aria-labelledby', 'how-to-title');
     var head = makeEl('div', 'section-head');
-    var title = makeEl('h2', null, '五个动作，一轮复习');
+    var title = makeEl('h2', null, '五步走完一轮复习');
     title.id = 'how-to-title';
     append(head,
       title,
-      makeEl('p', 'lede', '从选课到最后带走题包，流程都发生在这一个静态页面里。')
+      makeEl('p', 'lede', '从打开页面到带走题包，全程在这个静态页里，大约 3 分钟。')
     );
 
     var steps = [
-      ['选课', '从题包进入一组同主题题目。'],
-      ['今日队列', '按快照中的预算与到期题量，一次只出现一题。'],
-      ['翻牌/自评', '先显示答案和解析，再选择不会、费劲或会了。'],
-      ['弱项/下次复习', '记录本轮弱项，并显示该自评档位对应的下次日期。'],
-      ['导出/打印', '每个题包是独立 HTML，可离线打开，也可打印成 PDF。']
+      ['选一个题包', '三门样课各有一个主题题包，每题都标注了概念和来源。', '主题题包'],
+      ['做今日队列', '按快照预算一次一题，答案和解析默认收起，避免提前看到。', '答案隐藏'],
+      ['揭示并自评', '看完解析后，从「不会 / 费劲 / 会了」里选最接近你真实状态的一档。', '三档自评'],
+      ['看弱项与日期', '本轮弱项按「不会」1 分、「费劲」0.5 分累计；每档对应一个下次复习日期。', '弱项 + 日期'],
+      ['打印或离线带走', '题包是独立 HTML，可直接打印成 PDF，也能在飞行模式下打开。', '单文件题包']
     ];
     var list = makeEl('ol', 'steps');
     for (var i = 0; i < steps.length; i += 1) {
@@ -1459,7 +1683,8 @@ main:focus{outline:none}
       append(step,
         makeEl('span', 'step-num', padNumber(i + 1)),
         makeEl('h3', null, steps[i][0]),
-        makeEl('p', null, steps[i][1])
+        makeEl('p', null, steps[i][1]),
+        makeEl('span', 'step-out', steps[i][2])
       );
       list.appendChild(step);
     }
@@ -1645,9 +1870,12 @@ main:focus{outline:none}
   function typesetMath(root) {
     if (!root) return;
     var mathJax = window.MathJax;
-    if (!mathJax) return;
+    if (!mathJax || !mathJax.startup) {
+      ensureMathJax(root);
+      return;
+    }
     try {
-      if (mathJax.startup && mathJax.startup.promise) {
+      if (mathJax.startup.promise) {
         mathJax.startup.promise.then(function () {
           if (typeof mathJax.typesetPromise === 'function') {
             return mathJax.typesetPromise([root]);
@@ -1666,6 +1894,29 @@ main:focus{outline:none}
     }
   }
 
+  var mathLoading = false;
+  function ensureMathJax(root) {
+    // Contract: the landing page must not pay for MathJax. Load the local
+    // bundle lazily the first time a page actually shows formulas.
+    if (window.MathJax && window.MathJax.startup) {
+      typesetMath(root);
+      return;
+    }
+    if (mathLoading) return;
+    mathLoading = true;
+    var script = document.createElement('script');
+    script.src = 'assets/tex-svg.js';
+    script.defer = true;
+    script.onload = function () {
+      typesetMath(root);
+    };
+    script.onerror = function () {
+      // Keep raw $...$ readable instead of blocking the page.
+      mathLoading = false;
+    };
+    document.head.appendChild(script);
+  }
+
   function renderToday() {
     var today = getToday();
     var items = getItems();
@@ -1677,7 +1928,7 @@ main:focus{outline:none}
     append(intro,
       makeEl('p', 'eyebrow', '今日队列'),
       heading,
-      makeEl('p', 'lede', '答案默认收起。先显示答案和解析，再给自己一个判断；页面会显示该档位对应的下次复习日期。')
+      makeEl('p', 'lede', '答案默认收起：先看答案和解析，再自评；每档都会显示对应的下次复习日期。')
     );
 
     var chips = makeEl('ul', 'meta-chips');
@@ -1688,6 +1939,13 @@ main:focus{outline:none}
     intro.appendChild(chips);
 
     var queue = makeEl('div', 'queue-progress');
+    var figure = makeEl('p', 'progress-figure');
+    var figureDone = makeEl('b', null, '0');
+    var figureTotal = makeEl('span', null, '/ ' + items.length + ' 题');
+    append(figure, figureDone, figureTotal);
+    figure.setAttribute('aria-hidden', 'true');
+
+    var meta = makeEl('div', 'progress-meta');
     var progressHead = makeEl('div', 'progress-head');
     var progressLabel = makeEl('p', 'progress-label', '已完成 0 / ' + items.length + ' 题');
     progressLabel.id = 'today-progress';
@@ -1695,6 +1953,7 @@ main:focus{outline:none}
     progressLabel.setAttribute('aria-atomic', 'true');
     var progressHint = makeEl('p', 'progress-hint', items.length ? '一次一题 · 评分写入本机' : '今日队列为空');
     append(progressHead, progressLabel, progressHint);
+    meta.appendChild(progressHead);
 
     var progressTrack = makeEl('div', 'progress-track');
     progressTrack.id = 'today-progressbar';
@@ -1707,7 +1966,7 @@ main:focus{outline:none}
     var progressFill = makeEl('span', 'progress-fill');
     progressFill.setAttribute('aria-hidden', 'true');
     progressTrack.appendChild(progressFill);
-    append(queue, progressHead, progressTrack);
+    append(queue, figure, meta, progressTrack);
 
     var warning = makeEl('p', 'storage-warning');
     warning.hidden = true;
@@ -1724,6 +1983,7 @@ main:focus{outline:none}
       stage: stage,
       progressLabel: progressLabel,
       progressHint: progressHint,
+      progressFigure: figureDone,
       progressTrack: progressTrack,
       progressFill: progressFill,
       warning: warning
@@ -1835,6 +2095,7 @@ main:focus{outline:none}
     if (!session) return;
     var text = '已完成 ' + done + ' / ' + total + ' 题';
     session.progressLabel.textContent = text;
+    if (session.progressFigure) session.progressFigure.textContent = String(done);
     session.progressHint.textContent = total === 0
       ? '今日队列为空'
       : (done >= total ? '本轮完成' : '一次一题 · 评分写入本机');
@@ -1864,10 +2125,10 @@ main:focus{outline:none}
     var kindLabel = display(KIND_LABELS[item.kind], display(item.kind, '题目'));
     kicker.appendChild(makeEl('span', 'kind', kindLabel));
     if (hasValue(item.pack_title)) {
-      append(kicker, makeEl('span', 'dot', '·'), makeEl('span', null, display(item.pack_title, '')));
+      append(kicker, makeEl('span', 'dot', '·'), makeEl('span', 'kicker-pack', display(item.pack_title, '')));
     }
     if (isObject(item.concept) && hasValue(item.concept.name)) {
-      append(kicker, makeEl('span', 'dot', '·'), makeEl('span', null, display(item.concept.name, '')));
+      append(kicker, makeEl('span', 'dot', '·'), makeEl('span', 'kicker-concept', display(item.concept.name, '')));
     }
 
     if (hasValue(item.difficulty)) {
@@ -1877,7 +2138,11 @@ main:focus{outline:none}
       top.appendChild(kicker);
     }
 
-    var heading = makeEl('h2', null, '第 ' + (index + 1) + ' 题');
+    var heading = makeEl('h2');
+    append(heading,
+      '第 ' + (index + 1) + ' 题',
+      makeEl('span', 'h2-total', ' / 共 ' + total + ' 题')
+    );
     var stem = makeEl('p', 'stem', display(item.stem, '题干未提供。'));
     append(card, top, heading, stem);
 
@@ -1954,10 +2219,18 @@ main:focus{outline:none}
     var locked = false;
     for (var r = 0; r < VALID_RATINGS.length; r += 1) {
       var rating = VALID_RATINGS[r];
-      var button = makeEl('button', 'rating-button', RATING_LABELS[rating]);
+      var button = makeEl('button', 'rating-button');
       button.type = 'button';
       button.setAttribute('data-rating', rating);
       button.setAttribute('aria-pressed', 'false');
+      var when = isObject(item.next_review) && isObject(item.next_review[rating])
+        ? display(item.next_review[rating].label, '')
+        : '';
+      append(button,
+        makeEl('span', null, RATING_LABELS[rating]),
+        when ? makeEl('span', 'rating-when', when) : null
+      );
+      button.setAttribute('aria-label', RATING_LABELS[rating] + (when ? '，下次复习 ' + when : ''));
       attachRatingHandler(button, rating);
       buttonsByRating[rating] = button;
       ratingButtons.appendChild(button);
@@ -1990,11 +2263,20 @@ main:focus{outline:none}
       var review = isObject(item.next_review) && isObject(item.next_review[ratingValue])
         ? item.next_review[ratingValue]
         : null;
-      var nextText = review
-        ? '下次复习：' + display(review.label, '—') + '（' + display(review.date, '—') + '）'
-        : '下次复习：未提供';
+      clearNode(nextReview);
+      nextReview.classList.remove('is-warn', 'is-bad');
+      if (ratingValue === 'hard') nextReview.classList.add('is-warn');
+      if (ratingValue === 'again') nextReview.classList.add('is-bad');
+      if (review) {
+        append(nextReview,
+          makeEl('span', null, '下次复习'),
+          makeEl('span', 'next-when', display(review.label, '—')),
+          makeEl('span', 'next-date', '（' + display(review.date, '—') + '）')
+        );
+      } else {
+        nextReview.textContent = '下次复习：未提供';
+      }
       nextReview.hidden = false;
-      nextReview.textContent = nextText;
 
       var hasRemaining = false;
       for (var j = 0; j < session.items.length; j += 1) {
@@ -2131,7 +2413,7 @@ main:focus{outline:none}
     heading.id = 'completion-title';
     heading.tabIndex = -1;
 
-    var intro = makeEl('p', 'lede', '评分已记录在本机。下次日期来自你刚刚选择的档位，刷新页面不会重复显示已评分的题。');
+    var intro = makeEl('p', 'lede', '评分已记录在本机。每道题的下次日期都来自你刚刚选择的档位；刷新页面不会重复显示已评分的题。');
     var results = makeEl('ul', 'result-grid');
     append(results,
       makeResult('会了', 'good', counts.good),
@@ -2140,9 +2422,15 @@ main:focus{outline:none}
     );
 
     var weakBlock = makeEl('div', 'completion-block');
-    weakBlock.appendChild(makeEl('h3', null, '本轮弱项'));
+    var weakHead = makeEl('div', 'block-head');
+    append(weakHead,
+      makeEl('h3', null, '本轮弱项'),
+      makeEl('span', 'block-rule', '「不会」1 分 · 「费劲」0.5 分')
+    );
+    weakBlock.appendChild(weakHead);
     var weakConcepts = collectWeakConcepts(session);
     if (weakConcepts.length) {
+      weakBlock.appendChild(makeEl('p', 'hint', '只列出本轮自评为「不会」或「费劲」的概念，按累计分从高到低排列。'));
       var weakList = makeEl('ul', 'weak-list');
       for (var i = 0; i < weakConcepts.length; i += 1) {
         var concept = weakConcepts[i];
@@ -2156,8 +2444,13 @@ main:focus{outline:none}
       }
       weakBlock.appendChild(weakList);
     } else {
-      weakBlock.appendChild(makeEl('p', 'hint', '本轮没有登记弱项。'));
+      weakBlock.appendChild(makeEl('p', 'hint', '本轮没有「不会」或「费劲」的概念，保持这个节奏。'));
     }
+
+    var scheduleBlock = makeEl('div', 'completion-block');
+    scheduleBlock.appendChild(makeEl('h3', null, '本轮下次复习'));
+    var schedule = buildScheduleList(session);
+    scheduleBlock.appendChild(schedule.node);
 
     var packBlock = makeEl('div', 'completion-block');
     packBlock.appendChild(makeEl('h3', null, '题包'));
@@ -2205,8 +2498,43 @@ main:focus{outline:none}
     append(actions, printButton, restartButton);
     exportBlock.appendChild(actions);
 
-    append(section, heading, intro, results, weakBlock, packBlock, exportBlock);
+    append(section, heading, intro, results, weakBlock, scheduleBlock, packBlock, exportBlock);
     return section;
+  }
+
+  function buildScheduleList(session) {
+    var wrap = makeEl('div');
+    var list = makeEl('ul', 'schedule-list');
+    var seen = {};
+    for (var i = 0; i < session.items.length; i += 1) {
+      var item = session.items[i];
+      var record = session.ratings.get(itemId(item));
+      if (!record) continue;
+      var review = isObject(item.next_review) && isObject(item.next_review[record.rating])
+        ? item.next_review[record.rating]
+        : null;
+      var conceptName = isObject(item.concept) ? display(item.concept.name, '') : '';
+      var name = conceptName || display(item.pack_title, '题目');
+      var key = name + '|' + record.rating + '|' + (review ? review.date : '');
+      if (seen[key]) continue;
+      seen[key] = true;
+      var row = makeEl('li', 'schedule-row');
+      append(row,
+        makeEl('span', 'schedule-name', name),
+        makeEl('span', 'schedule-rating', RATING_LABELS[record.rating] || record.rating),
+        makeEl('span', 'schedule-date', review
+          ? display(review.label, '—') + ' · ' + display(review.date, '—')
+          : '未提供')
+      );
+      list.appendChild(row);
+    }
+    if (!list.childNodes.length) {
+      wrap.appendChild(makeEl('p', 'hint', '本轮还没有评分。'));
+      return { node: wrap };
+    }
+    wrap.appendChild(makeEl('p', 'hint', '日期由引擎在构建时用同一调度器预计算；这里按概念去重，同一档位只列一次。'));
+    wrap.appendChild(list);
+    return { node: wrap };
   }
 
   function makeResult(label, ratingKey, count) {
@@ -2389,31 +2717,49 @@ main:focus{outline:none}
   }
 
   function renderAbout() {
+    var engine = isObject(state.data) && isObject(state.data.engine) ? state.data.engine : {};
+    var today = getToday();
     var page = makeEl('div', 'page');
     var intro = makeEl('section', 'page-intro');
-    var heading = pageHeading('把来源、边界和隐私写清楚。');
+    var heading = pageHeading('数据从哪来，留在哪，做不到什么。');
     append(intro,
-      makeEl('p', 'eyebrow', 'About / 设计取舍'),
+      makeEl('p', 'eyebrow', 'About / 来源 · 隐私 · 限制'),
       heading,
-      makeEl('p', 'lede', '这是一个比赛演示站，不是包装过的在线服务。下面几件事可以直接核对。')
+      makeEl('p', 'lede', '这一页说明演示站的来源、数据存放位置和已知边界。每条都可以在站点文件和源码仓库里直接核对，不需要相信文案。')
     );
     page.appendChild(intro);
 
     var grid = makeEl('div', 'about-grid');
 
     var origin = makeEl('section', 'panel');
+    origin.appendChild(makeEl('h2', null, '来源'));
     append(origin,
-      makeEl('h2', null, '来源'),
-      makeEl('p', null, '复习引擎从 DeepTutor 抽离，现为独立发行；演示样课为自编内容。'),
-      makeEl('p', 'note', '页面展示的是独立发行后的引擎快照，以及与引擎一同导出的样课题包。')
+      makeEl('p', null, '复习引擎从 DeepTutor 抽离，现在是独立发行包；演示站里的题目来自仓库内自编样课「抽样与重建」，不是真实课程材料。'),
+      makeEl('p', 'note', '当前快照：引擎 ' + display(engine.name, '—') + ' ' + display(engine.version, '—') +
+        '，' + (hasValue(engine.tools) ? displayValue(engine.tools) + ' 个 MCP 工具' : '工具数未记录') +
+        '；今日队列 ' + getItems().length + ' 题来自 ' + (hasValue(today.pack_count) ? displayValue(today.pack_count) : getPacks().length) + ' 个题包。')
     );
+    var originList = makeEl('ul', 'about-list');
+    appendList(originList, [
+      '题目、答案与解析：仓库内自编样课，经质量门禁后人工核对。',
+      '下次复习日期：构建时用引擎同一调度器预计算，网页不重写 SRS。',
+      '题包页：由 ReviewService 导出，单文件、可离线打开。'
+    ]);
+    origin.appendChild(originList);
 
     var privacy = makeEl('section', 'panel');
+    privacy.appendChild(makeEl('h2', null, '隐私'));
     append(privacy,
-      makeEl('h2', null, '隐私'),
-      makeEl('p', null, '评分只写入浏览器 localStorage，没有后端，也没有统计脚本。'),
-      makeEl('p', 'note', '记录以 studyhack-demo:v1: 开头的键保存在本机；清除本站存储后即消失，不会上传，也不会跨设备同步。')
+      makeEl('p', null, '评分只写入这台设备浏览器的 localStorage，没有后端接口，也没有统计脚本。'),
+      makeEl('p', 'note', '每条记录是 studyhack-demo:v1:<题目 id> → {"rating":"...","at":<毫秒时间戳>}。不上传、不跨设备同步；清除本站数据或点「重新开始」后即消失。')
     );
+    var privacyList = makeEl('ul', 'about-list');
+    appendList(privacyList, [
+      '站点不读取真实复习库，不含真实课程名、个人信息或 API key。',
+      '页面不加载 CDN、外链字体或分析脚本；公式用站点内 assets/tex-svg.js。',
+      '「重新开始」只清除 studyhack-demo:v1: 前缀的键，不触碰其他站点数据。'
+    ]);
+    privacy.appendChild(privacyList);
 
     var license = makeEl('section', 'panel');
     append(license,
@@ -2422,23 +2768,34 @@ main:focus{outline:none}
       makeEl('span', 'license-mark', 'MIT License')
     );
 
+    var howto = makeEl('section', 'panel');
+    howto.appendChild(makeEl('h2', null, '怎么核对'));
+    var checkList = makeEl('ul', 'about-list');
+    appendList(checkList, [
+      '打开 #/engineering：引擎版本、工具清单、测试数、--check 原文都在页面内嵌数据里。',
+      '查看 site/data/demo.json 与 site/manifest.json：与页面显示的数字同源。',
+      '断网后用 file:// 打开 site/packs/*.html：题干、选项、解析仍可读。'
+    ]);
+    howto.appendChild(checkList);
+
     var limits = makeEl('section', 'panel');
-    limits.appendChild(makeEl('h2', null, '限制'));
+    limits.appendChild(makeEl('h2', null, '已知限制'));
     var list = makeEl('ul', 'about-list');
     appendList(list, [
-      '这是比赛演示快照，不是在线托管服务。',
-      '题目生成运行在本机 MCP server 中，网页本身不发起生成请求。',
-      '本地 MathJax 仅用于公式排版；缺失或加载失败时保留原始美元符号包裹的公式文本。',
-      '评分数据来自当前浏览器，不跨设备同步，也不作为正式学习记录。'
+      '这是比赛用静态快照，不是在线托管服务：刷新保留评分，但不会回传调度。',
+      '不做自动判分：三档评分完全由学习者自己给出，引擎只负责记录与排程。',
+      '不做多租户或云同步：真实使用是单机、单目录、单学习者。',
+      '知识库目前只支持 Markdown / 文本；PDF、PPT 仍需先转文本。',
+      '公式排版依赖本地 MathJax；缺失时保留原始 $...$ 文本，信息不丢。'
     ]);
     limits.appendChild(list);
 
-    append(grid, origin, privacy, license, limits);
+    append(grid, origin, privacy, license, howto, limits);
     page.appendChild(grid);
 
     var repoBand = makeEl('div', 'repo-band');
     var note = makeEl('p', 'small');
-    note.textContent = '除源码仓库链接外，页面不请求外部资源；MathJax 从站点内 assets/tex-svg.js 加载。';
+    note.textContent = '除源码仓库链接外，页面不请求外部资源；部署地址与构建时间见页脚。';
     var repoLink = makeEl('a', 'text-link', 'https://github.com/zkw90274-dot/StudyHack-Review-Studio');
     repoLink.href = REPO_URL;
     repoLink.target = '_blank';
