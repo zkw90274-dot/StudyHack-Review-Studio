@@ -15,7 +15,7 @@
 | 这是什么 | 一个可独立安装的**课程复习 MCP 服务器**：Agent 出题/记录，学习者自评，服务端管间隔重复调度与离线导出 |
 | 发行身份 | Python 包 `deeptutor-review==1.7.3`（wheel build tag 8），命令 `deeptutor-review-mcp`，20 个 MCP 工具，SQLite schema v9 |
 | 依赖边界 | 运行时不依赖 DeepTutor 核心；保留 `deeptutor` 顶层包名只为兼容既有题包 |
-| 当前状态 | `main` @ `a73f450`，仓库已公开；比赛演示站已上线并公开访问：https://studyhack-review-studio-5dgujzq4080.qoder.zone；源树测试 1573 通过 / 8 跳过（含 4 个比赛样课测试）；console `--check`、stdio smoke、`accept_all.py` 5/5 全通 |
+| 当前状态 | `main` 已公开，与 origin 同步；比赛演示站已上线并公开访问：https://studyhack-review-studio-5dgujzq4080.qoder.zone；源树测试 1573 通过 / 8 跳过（含 4 个比赛样课测试）；console `--check`、stdio smoke、`accept_all.py` 5/5 全通 |
 | 一条命令验证 | `.venv/Scripts/python.exe examples/demo/smoke.py`（离线、不接模型、不碰真实数据） |
 | 下一步该干什么 | 比赛侧只差真机蜂窝复验与证据截图；工程侧见 L4 的「未完成 / 风险清单」与「建议的下一步」 |
 
@@ -166,7 +166,7 @@
 | `scripts/accept_all.py` | **5/5 PASS**（phase05 / async generation / agent bridge / golden check / golden export） |
 | `scripts/verify_demo_site.py` | `static: OK (3 packs, 6 today items)` |
 | 工具链探测 | `xelatex` `pdftocairo` `pdftotext` `pdftohtml` 本机都在，TikZ 与门禁可实跑 |
-| 仓库状态 | `main` @ `a73f450`，公开可见；6 个 commit，无 tag；本次文档更新尚未提交 |
+| 仓库状态 | `main` 公开可见，与 origin 同步，工作树干净；无 release tag |
 
 8 个 skip 全部是**可选集成或环境条件**，不是缺陷：
 Mastery 投影（2）、Calendar（1）、任务板（1）、Co-Writer（1）、发布 tag 守卫（1，开发仓专用）、
