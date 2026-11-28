@@ -2,7 +2,7 @@
 
 > 目标：在 2026-11-30 18:00 前，用可复现的证据证明：公网演示可用、五步可在 3 分钟内走完、站点零外部依赖、题包来自真实引擎、工程证据可查、论坛帖完整。
 >
-> 关联：[demo-contract.md](demo-contract.md) · [forum-post.md](forum-post.md) · [PROJECT-MAP.md](../PROJECT-MAP.md) · [GAP-ANALYSIS.md](../GAP-ANALYSIS.md)
+> 关联：[demo-contract.md](demo-contract.md) · [forum-post.md](forum-post.md) · [forum-post-tianchi.md](forum-post-tianchi.md) · [PROJECT-MAP.md](../PROJECT-MAP.md) · [GAP-ANALYSIS.md](../GAP-ANALYSIS.md)
 
 ## 0. 时间冻结点
 
@@ -25,7 +25,7 @@
 | D3 | 零外部依赖 | 无 CDN、外链字体、分析脚本；Network 面板全部同源；题包页单文件可离线打开 | Network 截图 + 离线打开记录 | [~] 静态扫描通过，Network 截图待补 |
 | D4 | 真实引擎产物 | `site/manifest.json` 的 engine 为 `deeptutor-review 1.7.3`、tools 20；题包页由 `ReviewService.export()` 生成；无手写假题包 | manifest + 构建日志 + 抽查 pack HTML | [x] manifest 已核 |
 | D5 | 工程证据 | `--check` 输出、1573 passed / 8 skipped、20 工具、SQLite v9 可在工程页/仓库复核 | 截图 06 + 仓库链接 | [x] 数据已验，截图 06 已接 |
-| D6 | 论坛帖 | 六节齐全：自我介绍 / 作品是什么 / 为什么做 / 五步使用 / 技术与 Qoder 开发过程 / 链接与证据 | 论坛帖链接 | [~] 已提交天池（审核中），链接见 forum-post.md §6 |
+| D6 | 论坛帖 | 六节齐全：自我介绍 / 作品是什么 / 为什么做 / 五步使用 / 技术与 Qoder 开发过程 / 链接与证据 | 论坛帖链接 | [~] 已提交天池（审核中）；图片与占位符按 `forum-post-tianchi.md` 在编辑器内修正后复验 |
 
 任一项失败 = 不提交，先修复。
 
@@ -131,7 +131,8 @@ document.documentElement.scrollWidth <= window.innerWidth
 - [~] 论坛帖已提交天池，六节齐全，审核中；过审后核链接可点、截图不裂。
 - [x] GitHub 仓库可访问（公开，或给评委邀请）；README 顶部有比赛段。（已转 public，匿名访问 200）
 - [x] Qoder 证据位全部替换：会话截图 1–3、部署记录（actionId/siteId）、修复 commit `ce87487`。
-- [ ] `site/manifest.json` 与 `--check` 输出一致；测试数 1573/8。
+- [x] `site/manifest.json` 与 `--check` 输出一致；测试数 1573/8。（2026-11-28 复核：1573 passed / 8 skipped、20 工具、`--check` 脱敏）
+- [ ] 天池帖图片已用编辑器逐张上传，正文无「待填/待补」，5.3 节 URL 无坏链；按 `forum-post-tianchi.md` 复验。
 - [ ] 视频（可选）：如录制，按大赛要求时长/清晰度；上传后把链接放进论坛帖。
 - [ ] 提交回执截图保存；记录提交时间。
 - [ ] 提交后冻结 URL；如必须重新部署，重跑第 2 节 smoke 并更新帖子。
