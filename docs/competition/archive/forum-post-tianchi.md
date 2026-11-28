@@ -1,38 +1,19 @@
-<!-- ============================================================
-历史上传说明（不要粘进天池帖子）
-
-最终可直接粘贴版本：forum-post-tianchi-final.md
-图片已全部上传天池图床，无需再按本文件操作。
-你要做的：在提示位置上传真实文件，然后删掉那行提示文字。
-
-上传方法（任选）：
-A 工具栏：删掉提示行 → 点工具栏图片图标 → 选下面路径的文件。
-B 拖拽：把文件从资源管理器拖进编辑区光标处。
-C 粘贴：用照片打开图 → Ctrl+C → 编辑区 Ctrl+V。
-
-文件都在：E:\Project\StudyHack-Review-Studio\docs\competition\screenshots\
-
-重复图不用传两次：
-- 07-mobile.jpg 出现 2 次（5.3 表 + 截图清单）
-- qoder-session-1-integration.png 出现 2 次（5.3 表 + Qoder 证据）
-第一次上传后，把编辑器生成的图片 Markdown 复制到第二处替换提示。
-
-全部传完后在编辑区搜「【上传图片」应为 0 处；预览每张图都显示。
-保存 → 无痕窗口打开帖子 → 图可见、无 401、无「待填/待补」。
-============================================================ -->
-
 # StudyHack Review Studio：Agent 出题，你自评，一张纸也能复习
+
+> **本文件已停用，不要直接粘贴。** 请使用 [forum-post-tianchi-final.md](../forum-post-tianchi-final.md)：图片已上传天池图床，正文 12 处引用已在编辑器预览中验证。
+
 
 > 2026 Qoder 高校创造力大赛 · StudyHack 学习科研赛道
 > 作者：一名电子信息方向的本科生（独立开发）
 > 仓库：https://github.com/zkw90274-dot/StudyHack-Review-Studio
 > 公网演示：https://studyhack-review-studio-5dgujzq4080.qoder.zone
+> 提交截止：2026-11-30 18:00 · 决赛：2026-12-15
 
 ## 1. 自我介绍
 
 我是一名电子信息方向的本科生。这个项目不是从“再做一个刷题 App”开始的，而是从我自己的复习数据开始的：48 个题包、270 道题，真正留下的自评只有 16 次。题并不缺，缺的是一条我愿意反复走的复习路径。
 
-我负责需求、样课、验收，以及在 Qoder CN 里做演示站的整合与部署；引擎抽离、测试和演示构建脚本在 Claude Code 中完成。这个分工在 5.3 节写清楚，不把两边的工作混在一起。
+底层复习引擎来自我此前在 DeepTutor 中的复习模块；本次参赛我负责样课、验收，并在 Qoder CN 中完成演示站的整合、移动端修复与 Qoder Sites 部署。引擎的独立打包与测试使用了 Claude Code 作为开发工具；演示站与部署在 Qoder 中完成。具体分工见 5.3 节，不把两边的工作混在一起。
 
 ## 2. 作品是什么
 
@@ -72,19 +53,19 @@ C 粘贴：用照片打开图 → Ctrl+C → 编辑区 Ctrl+V。
 
 这两个方向合起来，才是“同一份题包既能被 MCP 调用，也能打印/离线打开”。演示站是这条产品逻辑的静态切片，不是另一套实现。
 
-## 4. 五步使用
+## 4. 五步使用（五步内使用方法）
 
-公网演示：https://studyhack-review-studio-5dgujzq4080.qoder.zone 。不需要登录、安装或 API key。
+公网演示：https://studyhack-review-studio-5dgujzq4080.qoder.zone。不需要登录、安装或 API key。
 
 | 步 | 操作 | 预期看到 | 目标用时 |
 |---|---|---|---|
 | 1 | 打开公网 URL | 今天 6 题 / 3 个题包 / 约 8 分钟 | 10 秒 |
-| 2 | 点“开始今天的复习” | 第 1 题，答案和解析默认隐藏 | 15 秒 |
+| 2 | 点“开始今日复习” | 第 1 题，答案和解析默认隐藏 | 15 秒 |
 | 3 | 点“显示答案”，自评 不会 / 费劲 / 会了 | 解析展开；显示该档的下次复习日期（如“3 天后”，日期以页面为准） | 40 秒 |
 | 4 | 做完剩余 5 题 | 完成页：good / hard / again 计数 + 最弱概念 | 90 秒 |
 | 5 | 点题包链接，打开单文件 HTML，浏览器打印 | 可打印/离线保存的题包页 | 25 秒 |
 
-连续点击、不逐题细读，五步约 3 分钟；引擎按真实学习节奏估计约 8 分钟。
+连续点击、不逐题细读，五步约 3 分钟；引擎按真实学习节奏估计约 8 分钟。验收时用秒表从第 1 步走到第 5 步，超过 3 分钟就删动画、减文案，不删步骤。
 
 演示的边界：这是**静态快照**。评分只写浏览器 `localStorage`（键 `studyhack-demo:v1:<item.id>`），刷新恢复，但不会回传真实调度器；“下次复习日期”是构建时用真实调度器预计算的，不是前端自己算的。真实课程材料和 48 包题库不在演示站里。
 
@@ -137,20 +118,20 @@ scripts/build_demo_site.py
 
 | 阶段 | 谁/什么 | 具体工作 | 证据 |
 |---|---|---|---|
-| 引擎抽离与测试 | Claude Code（作者驱动） | 从 DeepTutor 复习模块抽离独立发行；20 工具、SQLite v9、SRS、质量门禁、离线导出；1573 passed / 8 skipped | 仓库 `src/`、`tests/`、`docs/PROJECT-MAP.md` |
+| 底层引擎（已有） | 作者此前在 DeepTutor 中的复习模块；本次独立打包与测试使用 Claude Code 作为开发工具 | 20 工具、SQLite v9、SRS、质量门禁、离线导出；1573 passed / 8 skipped | 仓库 `src/`、`tests/`、`docs/PROJECT-MAP.md` |
 | 演示构建脚本 | Claude Code（作者驱动） | `scripts/build_demo_site.py`：用真实引擎生成静态站 | 脚本、`site/manifest.json` |
-| 演示站整合与部署 | 作者在 Qoder CN | 打开仓库，按 `docs/competition/demo-contract.md` 整合 `site/`；处理静态托管与移动端问题；部署到 Qoder Sites | 【上传图片：qoder-session-1-integration.png（Qoder 会话·演示站整合，2026-11-27）】 |
-| 手机验收与修复 | 作者 | 390×844、真机蜂窝网络、打印预览；修复演示模板布局与打印样式（commit `ce87487`） | 【上传图片：07-mobile.jpg（真机蜂窝·手机视口）】 |
+| 演示站整合与部署 | 作者在 Qoder CN | 打开仓库，按 `docs/competition/demo-contract.md` 整合 `site/`；处理静态托管与移动端问题；部署到 Qoder Sites | 【上传图片：qoder-session-1-integration.png（Qoder 会话截图 1（演示站整合，2026-11-27））】；部署记录见 [qoder-runbook.md](qoder-runbook.md)（actionId / siteId / 发布参数） |
+| 手机验收与修复 | 作者 | 390×844、真机蜂窝网络、打印预览；修复演示模板布局与打印样式（commit `ce87487`） | 【上传图片：07-mobile.jpg（07 手机视口（真机蜂窝））】 |
 | 论坛帖与验收 | 作者 | 本文、`acceptance.md`、提交材料 | 本文 |
 
-Qoder 侧的工作流：
+Qoder 侧的工作流（提交前按实际会话补齐证据）：
 
 1. 在 Qoder CN 中打开仓库，先读 `docs/competition/demo-contract.md`，再运行 `python scripts/build_demo_site.py`，检查 `site/` 的四个路由：`#/`、`#/today`、`#/engineering`、`#/about`。
-2. 把 `site/` 发布到 Qoder Sites（站点根 = 仓库根，`webDirectory = site`），得到公网地址 https://studyhack-review-studio-5dgujzq4080.qoder.zone ，访问策略改为公开。已核对：未登录隔离上下文可打开、`#/today` 与 `#/engineering` 正常、三个题包页 200、390 宽无横向溢出、控制台无 JS 报错；真机蜂窝网络由作者本人实测。
+2. 把 `site/` 发布到 Qoder Sites（站点根 = 仓库根，`webDirectory = site`），得到公网地址 <https://studyhack-review-studio-5dgujzq4080.qoder.zone>，访问策略改为公开。已核对：未登录隔离上下文可打开、`#/today` 与 `#/engineering` 正常、三个题包页 200、390 宽无横向溢出、控制台无 JS 报错；真机蜂窝网络已实测（见 `acceptance.md`）。
 3. 在 Qoder 会话里处理移动端布局（390 宽首屏收紧）、完成页信息、打印样式（自评按钮隐藏、下次复习行保留、无横向溢出）与 MathJax 按需加载，对应改动 `scripts/templates/demo_index.html`（commit `ce87487`）。
 4. 用真机走完五步，按 `docs/competition/acceptance.md` 记录结果；修复后重新部署。
 
-为什么没有说“Qoder 写了整个项目”：引擎抽离、测试和构建脚本是先完成的工程基础，放在 Claude Code 里做；Qoder 负责把它变成可部署、可验收的演示站并上线。把两边混在一起说“Qoder 写了全部”，既不真实，也掩盖了真正需要说明的工程分工。
+为什么没有说“Qoder 写了整个项目”：底层引擎是作者已有的复习模块；本次参赛的演示站、移动端修复与 Qoder Sites 部署在 Qoder CN 中完成；引擎的独立打包与测试使用 Claude Code 作为开发工具。把两边混在一起说“Qoder 写了全部”，既不真实，也掩盖了真正需要说明的工程分工。上面的 Qoder 证据位均已替换为真实截图/日期；拿不到证据的表述就删掉，不用推测补。
 
 ### 5.4 已知限制（不藏着）
 
@@ -168,6 +149,7 @@ Qoder 侧的工作流：
 |---|---|---|
 | 公网演示 | https://studyhack-review-studio-5dgujzq4080.qoder.zone | 已发布（公开访问） |
 | 代码仓库 | https://github.com/zkw90274-dot/StudyHack-Review-Studio | 已公开（匿名可访问） |
+| 天池论坛帖 | https://tianchi.aliyun.com/forum/post/1113089 | 已通过复核 |
 | 引擎 | `deeptutor-review==1.7.3`（wheel build tag 8） | 已验 |
 | MCP 工具 | 20 | 已验 |
 | SQLite schema | v9 | 已验 |
@@ -187,23 +169,25 @@ capabilities      : read_only=False attempts=True plan=True generate=True export
 ready: standalone review runtime is enabled
 ```
 
-截图清单：
+截图清单（本文件为旧版占位稿，不要粘贴；可直接粘贴版见 [forum-post-tianchi-final.md](../forum-post-tianchi-final.md)。图片放在 `docs/competition/screenshots/`，已确认不含账号信息）：
 
-| 编号 | 内容 | 证据 |
+| 编号 | 内容 | 证据位 |
 |---|---|---|
-| 01 | 落地页：今天 6 题 / 3 个题包 / 约 8 分钟 | 【上传图片：01-landing.jpg（真机蜂窝·落地页）】 |
-| 02 | 首题：答案与解析隐藏 | 【上传图片：02-question-hidden.jpg（首题答案隐藏）】 |
-| 03 | 揭示答案 + 三档自评 + 下次复习日期 | 【上传图片：03-reveal-rating.png（390×844 模拟器·揭示与自评）】 |
-| 04 | 完成页：三档计数 + 弱项概念 | 【上传图片：04-completion.png（390×844 模拟器·完成页）】 |
-| 05 | 单文件题包页 + 打印预览 | 【上传图片：05-pack-print.png（题包打印预览）】 |
-| 06 | 工程证据页：版本 / 20 工具 / 测试 / `--check` | 【上传图片：06-engineering.png（390×844 模拟器·工程页）】 |
-| 07 | 390×844 手机视口，无横向滚动 | 【上传图片：07-mobile.jpg（真机蜂窝·手机视口；与 5.3 表同一张，传一次复用）】 |
+| 01 | 落地页：今天 6 题 / 3 个题包 / 约 8 分钟 | 【上传图片：01-landing.jpg（01 落地页（真机蜂窝））】 |
+| 02 | 首题：答案与解析隐藏 | 【上传图片：02-question-hidden.jpg（02 首题答案隐藏）】 |
+| 03 | 揭示答案 + 三档自评 + 下次复习日期 | 【上传图片：03-reveal-rating.png（03 揭示与自评（390×844 模拟器视口））】 |
+| 04 | 完成页：三档计数 + 弱项概念 | 【上传图片：04-completion.png（04 完成页（390×844 模拟器视口））】 |
+| 05 | 单文件题包页 + 打印预览 | 【上传图片：05-pack-print.png（05 题包打印预览）】 |
+| 06 | 工程证据页：版本 / 20 工具 / 测试 / `--check` | 【上传图片：06-engineering.png（06 工程页（390×844 模拟器视口））】 |
+| 07 | 390×844 手机视口，无横向滚动 | 【上传图片：07-mobile.jpg（07 手机视口（真机蜂窝））】 |
 
-Qoder 证据：
+Qoder 证据位：
 
-- Qoder 会话截图 1（演示站整合，2026-11-27）：【上传图片：qoder-session-1-integration.png（与 5.3 表同一张，传一次复用）】
-- Qoder 会话截图 2（今日页 / 完成页 / 打印样式验收，2026-11-27）：【上传图片：qoder-session-2-today.png（Qoder 会话·今日页验收）】 【上传图片：qoder-session-3-verify.png（Qoder 会话·打印/MathJax 验收）】
-- Qoder Sites 部署记录：actionId `d7e42619-9afa-4ce3-abc6-407348a0e7e2`、siteId `01a2215a-a080-79a3-92dc-e546e81e4235`、`webDirectory=site`、公开访问
+- Qoder 会话截图 1（演示站整合，2026-11-27）：【上传图片：qoder-session-1-integration.png（会话截图 1）】
+- Qoder 会话截图 2（今日页 / 完成页 / 打印样式验收，2026-11-27）：【上传图片：qoder-session-2-today.png（会话截图 2）】 【上传图片：qoder-session-3-verify.png（会话截图 3）】
+- Qoder Sites 部署记录：见 [qoder-runbook.md](qoder-runbook.md)（actionId `d7e42619-9afa-4ce3-abc6-407348a0e7e2`、siteId `01a2215a-a080-79a3-92dc-e546e81e4235`、`webDirectory=site`、公开访问）；部署成功页截图：【上传图片：Qoder Sites 部署成功页（如有）】
 - 修复 diff/commit：`ce87487`（演示模板重构——落地页 / 今日页 / 完成页布局与打印样式，MathJax 按需加载）
+
+以上只列可复现或可截图的项。本文件保留旧版占位内容用于追溯；实际提交请使用 [forum-post-tianchi-final.md](../forum-post-tianchi-final.md)，图片已上传天池图床。如果某项拿不到证据，就删掉对应表述，不用推测补。比赛截止 2026-11-30 18:00，决赛 2026-12-15。
 
 如果只能记住一件事：**复习的瓶颈不在算法，在入口。** 把入口放进 Agent，把出口做成一张能打印的纸。
