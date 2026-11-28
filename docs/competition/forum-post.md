@@ -117,15 +117,15 @@ scripts/build_demo_site.py
 |---|---|---|---|
 | 引擎抽离与测试 | Claude Code（作者驱动） | 从 DeepTutor 复习模块抽离独立发行；20 工具、SQLite v9、SRS、质量门禁、离线导出；1573 passed / 8 skipped | 仓库 `src/`、`tests/`、`docs/PROJECT-MAP.md` |
 | 演示构建脚本 | Claude Code（作者驱动） | `scripts/build_demo_site.py`：用真实引擎生成静态站 | 脚本、`site/manifest.json` |
-| 演示站整合与部署 | 作者在 Qoder CN | 打开仓库，按 `docs/competition/demo-contract.md` 整合 `site/`；处理静态托管与移动端问题；部署到 Qoder Sites | [待填：Qoder 会话截图 1（演示站整合，日期 YYYY-MM-DD）]；[待填：Qoder Sites 部署记录/构建日志] |
-| 手机验收与修复 | 作者 | 390×844、真机蜂窝网络、打印预览；修复 [待填：Qoder 中修复的具体问题与 diff/commit] | [待填：截图 07 手机视口] |
+| 演示站整合与部署 | 作者在 Qoder CN | 打开仓库，按 `docs/competition/demo-contract.md` 整合 `site/`；处理静态托管与移动端问题；部署到 Qoder Sites | ![Qoder 会话截图 1（演示站整合，2026-11-27）](screenshots/qoder-session-1-integration.png)；部署记录见 [qoder-runbook.md](qoder-runbook.md)（actionId / siteId / 发布参数） |
+| 手机验收与修复 | 作者 | 390×844、真机蜂窝网络、打印预览；修复演示模板布局与打印样式（commit `ce87487`） | ![07 手机视口（真机蜂窝）](screenshots/07-mobile.jpg) |
 | 论坛帖与验收 | 作者 | 本文、`acceptance.md`、提交材料 | 本文 |
 
 Qoder 侧的工作流（提交前按实际会话补齐证据）：
 
 1. 在 Qoder CN 中打开仓库，先读 `docs/competition/demo-contract.md`，再运行 `python scripts/build_demo_site.py`，检查 `site/` 的四个路由：`#/`、`#/today`、`#/engineering`、`#/about`。
 2. 把 `site/` 发布到 Qoder Sites（站点根 = 仓库根，`webDirectory = site`），得到公网地址 https://studyhack-review-studio-5dgujzq4080.qoder.zone，访问策略改为公开。已核对：未登录隔离上下文可打开、`#/today` 与 `#/engineering` 正常、三个题包页 200、390 宽无横向溢出、控制台无 JS 报错；真机蜂窝网络一项提交前由作者本人补测。
-3. 在 Qoder 会话里处理 [待填：具体整合问题，例如静态路径 / 移动端布局 / 打印样式]，对应改动 [待填：文件或 commit]。
+3. 在 Qoder 会话里处理移动端布局（390 宽首屏收紧）、完成页信息、打印样式（自评按钮隐藏、下次复习行保留、无横向溢出）与 MathJax 按需加载，对应改动 `scripts/templates/demo_index.html`（commit `ce87487`）。
 4. 用真机走完五步，按 `docs/competition/acceptance.md` 记录结果；修复后重新部署。
 
 为什么没有说“Qoder 写了整个项目”：引擎抽离、测试和构建脚本是先完成的工程基础，放在 Claude Code 里做；Qoder 负责把它变成可部署、可验收的演示站并上线。把两边混在一起说“Qoder 写了全部”，既不真实，也掩盖了真正需要说明的工程分工。上面的每个 Qoder 证据位在提交前都必须替换成真实截图/日期；拿不到证据的表述就删掉，不用推测补。
@@ -170,20 +170,20 @@ ready: standalone review runtime is enabled
 
 | 编号 | 内容 | 证据位 |
 |---|---|---|
-| 01 | 落地页：今天 6 题 / 3 个题包 / 约 8 分钟 | [待填：截图 01 落地页] |
-| 02 | 首题：答案与解析隐藏 | [待填：截图 02 答案隐藏] |
+| 01 | 落地页：今天 6 题 / 3 个题包 / 约 8 分钟 | ![01 落地页（真机蜂窝）](screenshots/01-landing.jpg) |
+| 02 | 首题：答案与解析隐藏 | ![02 首题答案隐藏](screenshots/02-question-hidden.jpg) |
 | 03 | 揭示答案 + 三档自评 + 下次复习日期 | [待填：截图 03 揭示与自评] |
 | 04 | 完成页：三档计数 + 弱项概念 | [待填：截图 04 完成页] |
 | 05 | 单文件题包页 + 打印预览 | [待填：截图 05 题包打印] |
 | 06 | 工程证据页：版本 / 20 工具 / 测试 / `--check` | [待填：截图 06 工程页] |
-| 07 | 390×844 手机视口，无横向滚动 | [待填：截图 07 手机视口] |
+| 07 | 390×844 手机视口，无横向滚动 | ![07 手机视口（真机蜂窝）](screenshots/07-mobile.jpg) |
 
 Qoder 证据位：
 
-- [待填：Qoder 会话截图 1（演示站整合，日期 YYYY-MM-DD）]
-- [待填：Qoder 会话截图 2（Qoder Sites 部署，日期 YYYY-MM-DD）]
-- [待填：Qoder Sites 部署记录/构建日志]
-- [待填：Qoder 中修复的具体问题与 diff/commit]
+- Qoder 会话截图 1（演示站整合，2026-11-27）：![会话截图 1](screenshots/qoder-session-1-integration.png)
+- Qoder 会话截图 2（今日页 / 完成页 / 打印样式验收，2026-11-27）：![会话截图 2](screenshots/qoder-session-2-today.png) ![会话截图 3](screenshots/qoder-session-3-verify.png)
+- Qoder Sites 部署记录：见 [qoder-runbook.md](qoder-runbook.md)（actionId `d7e42619-9afa-4ce3-abc6-407348a0e7e2`、siteId `01a2215a-a080-79a3-92dc-e546e81e4235`、`webDirectory=site`、公开访问）；部署界面截图待补
+- 修复 diff/commit：`ce87487`（演示模板重构——落地页 / 今日页 / 完成页布局与打印样式，MathJax 按需加载）
 
 以上只列可复现或可截图的项。占位符在提交前必须替换；如果某项拿不到证据，就删掉对应表述，不用推测补。比赛截止 2026-11-30 18:00，决赛 2026-12-15。
 
