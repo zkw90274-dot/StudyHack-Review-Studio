@@ -17,7 +17,7 @@
 | 依赖边界 | 运行时不依赖 DeepTutor 核心；保留 `deeptutor` 顶层包名只为兼容既有题包 |
 | 当前状态 | `main` 已公开，与 origin 同步；比赛演示站已上线并公开访问：https://studyhack-review-studio-5dgujzq4080.qoder.zone；源树测试 1573 通过 / 8 跳过（含 4 个比赛样课测试）；console `--check`、stdio smoke、`accept_all.py` 5/5 全通 |
 | 一条命令验证 | `.venv/Scripts/python.exe examples/demo/smoke.py`（离线、不接模型、不碰真实数据） |
-| 下一步该干什么 | 比赛侧论坛帖已通过天池复核：https://tianchi.aliyun.com/forum/post/1113089；线上 14 张图全部加载、0 裂图，占位符 0 处，三处叙事新版已确认。剩余可选收尾为五步计时秒数、Network 截图与提交回执；工程侧见 L4 的「未完成 / 风险清单」与「建议的下一步」 |
+| 下一步该干什么 | 比赛侧论坛帖已通过天池复核：https://tianchi.aliyun.com/forum/post/1113089；线上 14 张图全部加载、0 裂图，占位符 0 处，三处叙事新版已确认。Network 同源截图与提交回执已补齐；剩余可选收尾仅为五步计时秒数。工程侧见 L4 的「未完成 / 风险清单」与「建议的下一步」 |
 
 ---
 
@@ -180,8 +180,8 @@ Mastery 投影（2）、Calendar（1）、任务板（1）、Co-Writer（1）、
 | 托管 | Qoder Sites；`projectRoot` = 仓库根，`webDirectory` = `site`，`spa` = false |
 | 访问策略 | `public`（发布时为 `private`，随后单独放开） |
 | 构建入口 | `scripts/build_demo_site.py` → `site/`（已 gitignore，不入库） |
-| 已验证 | 未登录隔离上下文 200；`#/`、`#/today`、`#/engineering`、`#/about` 可切换；三个题包页 200 且公式渲染；390×844 无横向溢出；控制台无 JS 报错；真机蜂窝 5G 可打开（作者实测）；7 张截图（01–07）与 Qoder 会话/部署证据已接入论坛帖；天池终稿已生成，10 张图上传图床、12 处引用预览通过 |
-| 未验证 | 五步计时具体秒数（作者实测 ≤3 分钟通过，未记录数值）；Network 截图与提交回执 |
+| 已验证 | 未登录隔离上下文 200；`#/`、`#/today`、`#/engineering`、`#/about` 可切换；三个题包页 200 且公式渲染；390×844 无横向溢出；控制台无 JS 报错；真机蜂窝 5G 可打开（作者实测）；Network 禁用缓存刷新后仅 2 条同源 200 请求（截图 09）；7 张主流程截图（01–07）与 Qoder 会话/部署证据已接入论坛帖；天池终稿已生成，10 张图上传图床、12 处引用预览通过；提交回执已保存 |
+| 未验证 | 五步计时具体秒数（作者实测 ≤3 分钟通过，未记录数值） |
 
 演示站的定位是**静态切片**：队列与三档日期由真实 `ReviewService` 在构建期算好，
 评分只写 `localStorage`，不回传调度器。这条边界在
@@ -193,6 +193,8 @@ Mastery 投影（2）、Calendar（1）、任务板（1）、Co-Writer（1）、
 |---|---|---|
 | 已解决（比赛） | 证据位 | 7 张截图（01–07）与 Qoder 会话/部署证据已接入论坛帖；01/02/07 为真机蜂窝，03–06 为 390×844 模拟器视口 |
 | 已解决（比赛） | 天池终稿与图片 | `forum-post-tianchi-final.md` 可直接粘贴；10 张图已上传天池图床，12 处引用在编辑器预览中全部加载 |
+| 已解决（比赛） | Network 同源证据 | `screenshots/09-network.png` 已保存；禁用缓存刷新后仅文档与 `assets/tex-svg.js` 两条同源 200 请求，无第三方资源 |
+| 已解决（比赛） | 提交回执 | `screenshots/tianchi-post-receipt.png` 已保存；页面显示发布时间 2026-11-28 23:05:58 |
 | 低（比赛） | 五步计时秒数未记录 | 作者实测 ≤3 分钟通过，但验收表 D2/§7 的秒数空着；补一个数值即可 |
 | 中 | **未做全新 wheel 环境验收** | 现有 `.venv` 是**普通 wheel 安装**（`direct_url.json` 指向 `dist/*.whl`），三份关键文件与 `src` 哈希一致；但 `README.dev.md` 要求的 `.wheel-venv` 全量流程尚未跑，属“待复核”而非“已通过” |
 | 低 | 无 release tag | `__version__.py` 注释约定 `v1.7.3` tag，尚未打 |
@@ -206,7 +208,7 @@ Mastery 投影（2）、Calendar（1）、任务板（1）、Co-Writer（1）、
 
 ### 建议的下一步（按性价比排序）
 
-1. 比赛收口：论坛帖已通过复核；记录五步计时秒数（D2/§7），补 Network 截图与提交回执，按
+1. 比赛收口：论坛帖已通过复核，Network 截图与提交回执已补齐；如需进一步闭环，记录五步计时秒数（D2/§7），按
    [competition/acceptance.md](competition/acceptance.md) 逐项打勾。
 2. 建 `.wheel-venv` 跑一遍完整交付验收（`pip check` → `--check` → smoke → 全量 suite），把上面第一条中风险变成“已通过”。
 3. 修掉两处 `§5` 陈旧引用（纯文档，一分钟）。

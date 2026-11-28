@@ -124,7 +124,7 @@ scripts/build_demo_site.py
 Qoder 侧的工作流（提交前按实际会话补齐证据）：
 
 1. 在 Qoder CN 中打开仓库，先读 `docs/competition/demo-contract.md`，再运行 `python scripts/build_demo_site.py`，检查 `site/` 的四个路由：`#/`、`#/today`、`#/engineering`、`#/about`。
-2. 把 `site/` 发布到 Qoder Sites（站点根 = 仓库根，`webDirectory = site`），得到公网地址 <https://studyhack-review-studio-5dgujzq4080.qoder.zone>，访问策略改为公开。已核对：未登录隔离上下文可打开、`#/today` 与 `#/engineering` 正常、三个题包页 200、390 宽无横向溢出、控制台无 JS 报错；真机蜂窝网络已实测（见 `acceptance.md`）。
+2. 把 `site/` 发布到 Qoder Sites（站点根 = 仓库根，`webDirectory = site`），得到公网地址 <https://studyhack-review-studio-5dgujzq4080.qoder.zone>，访问策略改为公开。已核对：未登录隔离上下文可打开、`#/today` 与 `#/engineering` 正常、三个题包页 200、390 宽无横向溢出、控制台无 JS 报错；DevTools Network 禁用缓存刷新后仅 2 条同源 200 请求，无第三方资源；真机蜂窝网络已实测（见 `acceptance.md`）。
 3. 在 Qoder 会话里处理移动端布局（390 宽首屏收紧）、完成页信息、打印样式（自评按钮隐藏、下次复习行保留、无横向溢出）与 MathJax 按需加载，对应改动 `scripts/templates/demo_index.html`（commit `ce87487`）。
 4. 用真机走完五步，按 `docs/competition/acceptance.md` 记录结果；修复后重新部署。
 
@@ -152,6 +152,7 @@ Qoder 侧的工作流（提交前按实际会话补齐证据）：
 | SQLite schema | v9 | 已验 |
 | 测试 | 1573 passed / 8 skipped（约 1 分 5 秒） | 已验 |
 | 内容审计 | 48 specs / 270 items | 已验 |
+| 零外部依赖 | Network 禁用缓存刷新后仅 2 条同源 200 请求 | 已验（截图 09） |
 
 `--check` 输出（本机实测，路径已脱敏）：
 
@@ -177,6 +178,7 @@ ready: standalone review runtime is enabled
 | 05 | 单文件题包页 + 打印预览 | ![05 题包打印预览](screenshots/05-pack-print.png) |
 | 06 | 工程证据页：版本 / 20 工具 / 测试 / `--check` | ![06 工程页（390×844 模拟器视口）](screenshots/06-engineering.png) |
 | 07 | 390×844 手机视口，无横向滚动 | ![07 手机视口（真机蜂窝）](screenshots/07-mobile.jpg) |
+| 09 | Network 同源证据：禁用缓存刷新后仅 2 条同源 200 请求 | ![09 Network 同源证据](screenshots/09-network.png) |
 
 Qoder 证据位：
 

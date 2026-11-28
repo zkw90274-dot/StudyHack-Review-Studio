@@ -24,7 +24,7 @@
 |---|---|---|---|---|
 | D1 | 公网可访问 | Qoder Sites URL 在未登录窗口返回 200；手机蜂窝网络可打开；无登录/邀请码 | URL + 截图 01 | [x] 未登录 200 + 真机蜂窝 5G 已验（作者实测，截图 01/02/07） |
 | D2 | 五步 ≤3 分钟 | 从落地页到打印预览 ≤180 秒；五步无死路 | 秒表记录 + 截图 01–05 | [~] 作者复测与预期相近，约 3 分钟；精确秒数未提供 |
-| D3 | 零外部依赖 | 无 CDN、外链字体、分析脚本；Network 面板全部同源；题包页单文件可离线打开 | Network 截图 + 离线打开记录 | [~] 静态扫描通过，Network 截图待补 |
+| D3 | 零外部依赖 | 无 CDN、外链字体、分析脚本；Network 面板全部同源；题包页单文件可离线打开 | Network 截图 + 离线打开记录 | [x] 截图 09 已核：禁用缓存刷新后仅 2 条同源 200 请求；题包离线打开由作者实测 |
 | D4 | 真实引擎产物 | `site/manifest.json` 的 engine 为 `deeptutor-review 1.7.3`、tools 20；题包页由 `ReviewService.export()` 生成；无手写假题包 | manifest + 构建日志 + 抽查 pack HTML | [x] manifest 已核 |
 | D5 | 工程证据 | `--check` 输出、1573 passed / 8 skipped、20 工具、SQLite v9 可在工程页/仓库复核 | 截图 06 + 仓库链接 | [x] 数据已验，截图 06 已接 |
 | D6 | 论坛帖 | 六节齐全：自我介绍 / 作品是什么 / 为什么做 / 五步使用 / 技术与 Qoder 开发过程 / 链接与证据 | 论坛帖链接 + 线上复核 | [x] 已通过复核；1–6 节齐全，线上 14 张图全部加载、0 裂图，占位符 0 处，三处叙事新版已确认 |
@@ -122,6 +122,7 @@ document.documentElement.scrollWidth <= window.innerWidth
 | 06 | 工程页 | 版本 / 20 工具 / 测试 / `--check` |
 | 07 | 手机 390×844 | 五步之一或完成页，无横向滚动 |
 | 08 | Qoder 证据 | 会话截图与部署记录（建议） |
+| 09 | Network 同源证据 | 禁用缓存刷新；仅同源请求；无第三方资源 |
 
 截图建议放在 `docs/competition/screenshots/`，文件名与编号一致。上传前确认不含个人信息、API key、真实课程材料。
 
@@ -136,7 +137,7 @@ document.documentElement.scrollWidth <= window.innerWidth
 - [x] Qoder 证据位全部替换：会话截图 1–3、部署记录（actionId/siteId）、修复 commit `ce87487`。
 - [x] `site/manifest.json` 与 `--check` 输出一致；测试数 1573/8。（2026-11-28 复核：1573 passed / 8 skipped、20 工具、`--check` 脱敏）
 - [x] 天池终稿 `forum-post-tianchi-final.md` 已生成；10 张图片已上传天池图床，正文 12 处引用在编辑器预览中全部加载，无「待填/待补」。
-- [ ] 视频（可选）：如录制，按大赛要求时长/清晰度；上传后把链接放进论坛帖。
+- [ ] 视频（可选）：不提交。
 - [x] 提交回执截图已保存：`screenshots/tianchi-post-receipt.png`；帖子发布时间 2026-11-28 23:05:58。
 - [x] 提交后冻结 URL（2026-11-28）：公网演示与帖子链接已核；如必须重新部署，重跑第 2 节 smoke 并更新帖子。
 
@@ -174,5 +175,6 @@ document.documentElement.scrollWidth <= window.innerWidth
 | 2026-11-28 | 助手（自动化） | 天池新建帖编辑页 | — | 终稿图片复验通过 | `forum-post-tianchi-final.md` 已载入空白编辑页；10 个天池图床 URL 均返回 200 `image/jpeg`，12 处图片引用全部加载；未点击发布。 |
 | 2026-11-28 | 线上复核 | https://tianchi.aliyun.com/forum/post/1113089 | — | 已通过复核 | 14 张图全部加载、0 裂图；占位符 0 处；1–6 节齐全；三处叙事新版确认；控制台 4 个错误均来自天池自身，无图片 401 或资源失败。 |
 | 2026-11-28 | 发布回执 | https://tianchi.aliyun.com/forum/post/1113089 | 约 3 分钟（作者复测） | 回执截图已保存 | `screenshots/tianchi-post-receipt.png`；页面显示发布时间 2026-11-28 23:05:58；五步精确秒数未提供。 |
+| 2026-11-28 | 助手（自动化） | https://studyhack-review-studio-5dgujzq4080.qoder.zone/#/today | — | Network 同源复验通过 | `screenshots/09-network.png`；DevTools Network 禁用缓存并刷新，仅文档与 `assets/tex-svg.js` 两条同源 200 请求，无第三方请求。 |
 
 签名/日期：____________________
