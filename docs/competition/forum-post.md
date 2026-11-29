@@ -178,7 +178,7 @@ ready: standalone review runtime is enabled
 | 05 | 单文件题包页 + 打印预览 | ![05 题包打印预览](screenshots/05-pack-print.png) |
 | 06 | 工程证据页：版本 / 20 工具 / 测试 / `--check` | ![06 工程页（390×844 模拟器视口）](screenshots/06-engineering.png) |
 | 07 | 390×844 手机视口，无横向滚动 | ![07 手机视口（真机蜂窝）](screenshots/07-mobile.jpg) |
-| 09 | Network 同源证据：禁用缓存刷新后仅 2 条同源 200 请求 | ![09 Network 同源证据](screenshots/09-network.png) |
+| 09 | Network 同源证据：禁用缓存刷新后仅 2 条同源 200 请求（仅仓库证据，天池帖未上传） | ![09 Network 同源证据](screenshots/09-network.png) |
 
 Qoder 证据位：
 

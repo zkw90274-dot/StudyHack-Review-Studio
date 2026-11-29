@@ -137,7 +137,7 @@ document.documentElement.scrollWidth <= window.innerWidth
 - [x] Qoder 证据位全部替换：会话截图 1–3、部署记录（actionId/siteId）、修复 commit `ce87487`。
 - [x] `site/manifest.json` 与 `--check` 输出一致；测试数 1573/8。（2026-11-28 复核：1573 passed / 8 skipped、20 工具、`--check` 脱敏）
 - [x] 天池终稿 `forum-post-tianchi-final.md` 已生成；10 张图片已上传天池图床，正文 12 处引用在编辑器预览中全部加载，无「待填/待补」。
-- [ ] 视频（可选）：不提交。
+- [x] 视频（可选）：不提交。
 - [x] 提交回执截图已保存：`screenshots/tianchi-post-receipt.png`；帖子发布时间 2026-11-28 23:05:58。
 - [x] 提交后冻结 URL（2026-11-28）：公网演示与帖子链接已核；如必须重新部署，重跑第 2 节 smoke 并更新帖子。
 
